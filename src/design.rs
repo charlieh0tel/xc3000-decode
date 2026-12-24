@@ -121,7 +121,9 @@ pub struct Design {
     /// The I/O blocks, likewise, in the order of the pads.
     #[serde(serialize_with = "in_order")]
     pub iobs: Vec<(String, IoBlock)>,
-    pub clocks: BTreeMap<String, Pins>,
+    /// The clock buffers in use, the global one first.
+    #[serde(serialize_with = "in_order")]
+    pub clocks: Vec<(String, Pins)>,
     pub tribufs: BTreeMap<String, Pins>,
     pub pullups: BTreeMap<String, Pins>,
     pub nets: Vec<Net>,
@@ -441,7 +443,7 @@ impl Design {
                 BTreeMap::new()
             }
         };
-        let with_pins = |blocks: Vec<(String, BTreeSet<String>)>| -> BTreeMap<String, Pins> {
+        let with_pins = |blocks: Vec<(String, BTreeSet<String>)>| -> Vec<(String, Pins)> {
             blocks
                 .into_iter()
                 .map(|(name, used)| {
@@ -535,8 +537,8 @@ impl Design {
             clbs,
             iobs,
             clocks: with_pins(clocks),
-            tribufs: with_pins(tribufs),
-            pullups: with_pins(pullups),
+            tribufs: with_pins(tribufs).into_iter().collect(),
+            pullups: with_pins(pullups).into_iter().collect(),
             nets,
             unrouted,
             unloaded: notes.unloaded,
