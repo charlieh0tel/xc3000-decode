@@ -397,7 +397,7 @@ fn every_design_decodes_to_what_xact_routed() {
 /// Fewer pins than the tied design joins.
 const LEAST_TIED: usize = 1000;
 
-/// A design whose unused parts MakeBits tied down.  Its LCA has pins the
+/// A design whose unused parts `MakeBits` tied down.  Its LCA has pins the
 /// bitstream does not show, so what is held is that every net decoded is
 /// part of one of XACT's, and every connection to a pin in use is there.
 #[test]

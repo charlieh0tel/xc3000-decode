@@ -47,6 +47,7 @@ program and seeing which bits differ.  Three things make that fast:
 | `account.py` | the readback bits, and those that configure nothing | MakeBits's `-l` and `-m` files |
 | `pins.py` | each pad's package pin | designs that name blocks by pad and by pin |
 | `make_tables.py` | the tables | all of the above |
+| `rebuild.py` | that a decode is right | MakeBits, building it again |
 
 `die.py` and `grouptest.py` are what the solvers share: where each line
 is cut, and which feature a bit belongs to.  `target/derive/` has every
@@ -118,6 +119,12 @@ bitstream.
   one.  A test holds the count.
 - Every record alone in the blank bitstream decodes to itself.
 - Every design in `tests/designs` decodes to what XACT routed.
+- `rebuild.py` writes a decode as an LCA file and has MakeBits build it
+  again.  The result must be the bitstream the decode came from, bit for
+  bit, but for a function XACT writes another way, which must be the same
+  function.  This needs no routed design to compare with, so it is the
+  check for a bitstream whose design is lost: a net decoded wrong, or
+  left out, is a bit that differs.
 
 What a bitstream cannot show, and so no decoder can:
 
@@ -136,6 +143,8 @@ the decode they read today.  It differs in what those do not read:
 - `nets` have `tied`, and `unloaded` too: pins connected to a net that
   their blocks do not use, as MakeBits's tie option leaves them.  They
   are not in `destinations` or a block's `pins`.
+- `nets` and `unloaded` have `connections`, the routing by XACT's names,
+  and `undriven` is what connections reach no output.
 - `unexplained` is every bit that is on for no reason a table gives, with
   what is near it, and `account` the count of bits by kind.
 - `header` says how the bitstream was found.

@@ -46,6 +46,11 @@ and stay in `target/`:
     XAPP_TREE=/path/to/XAPP derive/build_xapp.py
     ROUTED_DESIGNS=target/derive/xapp cargo test --test routed -- --ignored
 
+A bitstream whose design is lost is checked by having XACT build the
+decode again, which must give the same bits:
+
+    python3 -I derive/rebuild.py design.json design.bit
+
 ## License
 
 GPL-3.0-only.  Xilinx and XACT are trademarks of their owner, which has

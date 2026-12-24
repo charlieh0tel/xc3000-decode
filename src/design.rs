@@ -37,6 +37,10 @@ pub struct Net {
     /// The pins connected to it that their blocks do not use, as
     /// `MakeBits`'s tie option connects them.
     pub tied: Vec<String>,
+    /// The connections that are on that make it, by XACT's names: but a
+    /// switch matrix's pair, `BC.20.1.4 BC.20.1.9` to XACT, is
+    /// `BC.20.1.4-9`.
+    pub connections: Vec<String>,
 }
 
 impl Net {
@@ -47,6 +51,7 @@ impl Net {
             sources: Vec::new(),
             destinations: Vec::new(),
             tied: Vec::new(),
+            connections: Vec::new(),
         }
     }
 }
@@ -69,6 +74,16 @@ pub struct Unloaded {
     pub pin: String,
     /// The pins connected to it that their blocks do not use.
     pub tied: Vec<String>,
+    /// As a net's.
+    pub connections: Vec<String>,
+}
+
+/// Connections that are on that nothing drives.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Undriven {
+    /// The pins they reach, in use or not.
+    pub pins: Vec<String>,
+    pub connections: Vec<String>,
 }
 
 /// What wrote the design, for the reader of the JSON.
@@ -112,6 +127,8 @@ pub struct Design {
     pub unrouted: Vec<PinNote>,
     /// Outputs with a connection on that reach no pin in use.
     pub unloaded: Vec<Unloaded>,
+    /// Connections that are on that reach no output.
+    pub undriven: Vec<Undriven>,
     /// Every pad's package pin, or for one with none the name XACT gives
     /// it, `U3`.
     #[serde(serialize_with = "in_order")]
@@ -521,6 +538,7 @@ impl Design {
             nets,
             unrouted,
             unloaded: notes.unloaded,
+            undriven: notes.undriven,
             pad_pins: table
                 .pads
                 .iter()
@@ -559,6 +577,7 @@ fn messages(decoded: &Decoded<'_>, unrouted: &[PinNote]) -> Vec<String> {
 struct Notes {
     unrouted: Vec<PinNote>,
     unloaded: Vec<Unloaded>,
+    undriven: Vec<Undriven>,
 }
 
 /// The nets the connections make among the pins in use.
@@ -640,33 +659,84 @@ impl<'table> Nets<'table> {
                 .tied
                 .push(pin.to_owned());
         }
+        // An output not in use may be joined to something all the same.
+        for &pin in reader
+            .drives
+            .iter()
+            .filter(|pin| is_source(pin) && !in_use.contains(**pin))
+        {
+            let Some(net) = self.set_of(pin) else {
+                continue;
+            };
+            found
+                .entry(net)
+                .or_insert_with(Net::empty)
+                .sources
+                .push(pin.to_owned());
+        }
+        for entry in &reader.decoded.connections {
+            let (Record::Wire {
+                from: node, name, ..
+            }
+            | Record::Pass {
+                first: node, name, ..
+            }) = &entry.record
+            else {
+                continue;
+            };
+            let Some(net) = self.set_of(node) else {
+                continue;
+            };
+            found
+                .entry(net)
+                .or_insert_with(Net::empty)
+                .connections
+                .push(name.clone());
+        }
         let mut nets = Vec::new();
         let mut notes = Notes {
             unrouted: Vec::new(),
             unloaded: Vec::new(),
+            undriven: Vec::new(),
         };
         for mut net in found.into_values() {
             net.sources.sort_by_cached_key(|pin| source_order(pin));
-            net.destinations.sort_by_cached_key(|pin| natural(pin));
-            net.tied.sort_by_cached_key(|pin| natural(pin));
+            for names in [&mut net.destinations, &mut net.tied, &mut net.connections] {
+                names.sort_by_cached_key(|name| natural(name));
+            }
             match (net.sources.first(), net.destinations.is_empty()) {
                 (Some(name), false) => {
                     net.name.clone_from(name);
                     nets.push(net);
                 }
                 (Some(_), true) => {
-                    let tied = &net.tied;
+                    let (tied, connections) = (&net.tied, &net.connections);
                     let unloaded = net.sources.into_iter().map(|pin| Unloaded {
                         pin,
                         tied: tied.clone(),
+                        connections: connections.clone(),
                     });
                     notes.unloaded.extend(unloaded);
                 }
-                (None, _) => notes
-                    .unrouted
-                    .extend(net.destinations.into_iter().map(|pin| PinNote { pin })),
+                (None, _) => {
+                    let unrouted = net
+                        .destinations
+                        .iter()
+                        .map(|pin| PinNote { pin: pin.clone() });
+                    notes.unrouted.extend(unrouted);
+                    if !net.connections.is_empty() {
+                        let pins = [net.destinations, net.tied].concat();
+                        notes.undriven.push(Undriven {
+                            pins,
+                            connections: net.connections,
+                        });
+                    }
+                }
             }
         }
+        notes
+            .undriven
+            .sort_by_cached_key(|note| natural(&note.connections[0]));
         nets.sort_by_cached_key(|net| natural(&net.name));
         notes.unrouted.sort_by_cached_key(|note| natural(&note.pin));
         notes.unloaded.sort_by_cached_key(|note| natural(&note.pin));
