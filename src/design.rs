@@ -547,7 +547,7 @@ impl Design {
                         pad.clone(),
                         pins[package.column()]
                             .clone()
-                            .unwrap_or_else(|| pad.clone()),
+                            .unwrap_or_else(|| unbonded(pad)),
                     )
                 })
                 .collect(),
