@@ -151,8 +151,8 @@ reader may not expect:
 - `clbs` and `iobs` have only the blocks that are not as the blank
   bitstream has them, or are connected.  An I/O block left out is unused,
   with its pull-up on, as the blank bitstream leaves it.
-- An `equations` entry is a function's shortest sum of products or near
-  it, of the inputs it depends on; `lut` is the table itself.
+- An `equations` entry is a function's sum of the fewest products, of the
+  inputs it depends on; `lut` is the table itself.
 - `nets` have `tied`, and `unloaded` too: pins connected to a net that
   their blocks do not use, as MakeBits's tie option leaves them.  They
   are not in `destinations` or a block's `pins`.

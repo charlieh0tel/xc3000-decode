@@ -3,7 +3,7 @@
 
 /// A product of some of a table's inputs: `care` has a one for each input
 /// in it, and `value` the sense of each.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct Product {
     care: usize,
     value: usize,
@@ -12,6 +12,18 @@ struct Product {
 impl Product {
     fn covers(self, index: usize) -> bool {
         index & self.care == self.value
+    }
+
+    fn length(self) -> u32 {
+        self.care.count_ones()
+    }
+
+    /// Short products before long, then by which inputs they have, in the
+    /// inputs' order, then an input as it is before one inverted.
+    fn order(self) -> (u32, Vec<u32>, Vec<bool>) {
+        let places = (0..usize::BITS).filter(|&place| self.care >> place & 1 == 1);
+        let inverted = places.clone().map(|place| self.value >> place & 1 == 0);
+        (self.length(), places.clone().collect(), inverted.collect())
     }
 
     fn text(self, inputs: &[&str]) -> String {
@@ -40,7 +52,8 @@ pub(crate) fn depends_on(table: &[bool], place: usize) -> bool {
 }
 
 /// The table, entry `i` its value where input `j` is bit `j` of `i`, as a
-/// sum of products.
+/// sum of products: the fewest that will do, and of those the fewest
+/// inputs in all.
 pub(crate) fn equation(table: &[bool], inputs: &[&str]) -> String {
     let ones: Vec<usize> = (0..table.len()).filter(|&index| table[index]).collect();
     if ones.is_empty() {
@@ -49,29 +62,64 @@ pub(crate) fn equation(table: &[bool], inputs: &[&str]) -> String {
     if ones.len() == table.len() {
         return "1".to_owned();
     }
-    let mut left = ones;
-    let mut products: Vec<Product> = Vec::new();
-    let primes = primes(table);
-    while !left.is_empty() {
-        let covered =
-            |product: &Product| left.iter().filter(|&&index| product.covers(index)).count();
-        let Some(&best) = primes.iter().max_by_key(|product| {
-            (
-                covered(product),
-                usize::MAX - product.care.count_ones() as usize,
-            )
-        }) else {
-            break;
-        };
-        left.retain(|&index| !best.covers(index));
-        products.push(best);
-    }
-    products.sort_unstable();
+    let mut primes = primes(table);
+    primes.sort_by_cached_key(|product| product.order());
+    let mut cover = Cover {
+        primes: &primes,
+        best: None,
+    };
+    cover.extend(&mut Vec::new(), &ones);
+    let mut products = cover.best.unwrap_or_default();
+    products.sort_by_cached_key(|product| product.order());
     let terms: Vec<String> = products
         .iter()
         .map(|product| product.text(inputs))
         .collect();
     terms.join(" + ")
+}
+
+/// A search of the sums of primes that cover a table's ones, for the
+/// smallest.
+struct Cover<'primes> {
+    primes: &'primes [Product],
+    best: Option<Vec<Product>>,
+}
+
+impl Cover<'_> {
+    /// A sum's size: its products, then their inputs in all.
+    fn size(products: &[Product]) -> (usize, u32) {
+        let inputs = products.iter().map(|product| product.length()).sum();
+        (products.len(), inputs)
+    }
+
+    /// Tries every way to cover the ones in `left` with more products.
+    fn extend(&mut self, chosen: &mut Vec<Product>, left: &[usize]) {
+        let is_beaten = |best: &Vec<Product>| {
+            let more = usize::from(!left.is_empty());
+            let (products, inputs) = Self::size(chosen);
+            (products + more, inputs) >= Self::size(best)
+        };
+        if self.best.as_ref().is_some_and(is_beaten) {
+            return;
+        }
+        // The one fewest primes cover: one of them must be chosen.
+        let primes = self.primes;
+        let covering = |index: usize| primes.iter().filter(move |prime| prime.covers(index));
+        let Some(&hardest) = left.iter().min_by_key(|&&index| covering(index).count()) else {
+            self.best = Some(chosen.clone());
+            return;
+        };
+        for &prime in covering(hardest) {
+            let rest: Vec<usize> = left
+                .iter()
+                .copied()
+                .filter(|&index| !prime.covers(index))
+                .collect();
+            chosen.push(prime);
+            self.extend(chosen, &rest);
+            chosen.pop();
+        }
+    }
 }
 
 /// Every product that is one only where the table is, and that no shorter
@@ -129,6 +177,21 @@ mod tests {
                 &inputs
             ),
             "A + C * ~D"
+        );
+    }
+
+    #[test]
+    fn no_product_is_to_spare() {
+        // A multiplexer: B * C is a prime, but the other two cover it.
+        let multiplexer = |index: usize| index >> (1 + (index & 1)) & 1 == 1;
+        assert_eq!(
+            equation(&table(multiplexer, 3), &["A", "B", "C"]),
+            "~A * B + A * C"
+        );
+        let exclusive = |index: usize| index.count_ones() % 2 == 1;
+        assert_eq!(
+            equation(&table(exclusive, 2), &["A", "B"]),
+            "A * ~B + ~A * B"
         );
     }
 
