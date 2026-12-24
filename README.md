@@ -16,6 +16,14 @@ is on that the tables do not explain is always reported: in the JSON's
 `unexplained` and `messages`, on standard error, and by the exit status,
 2 (1 is a file that is not a sound bitstream).
 
+The JSON names the commit the decoder was built from, and so does
+`xc3000-decode --version`.  To install one commit's:
+
+    cargo install --locked --git https://github.com/charlieh0tel/xc3000-decode --rev COMMIT
+
+Every bit's meaning was derived from the output of XACT 6.0.1, Xilinx's
+own software, with nothing taken from any other decoder: `DESIGN.md`.
+
 Every bit's meaning was derived from the output of XACT 6.0.1, Xilinx's
 own software, with nothing taken from any other decoder: `DESIGN.md`.
 

@@ -14,7 +14,7 @@ use xc3000_decode::part::{Package, Part};
 /// file is not a sound bitstream, and with 2 if it decodes but has bits
 /// on that nothing explains.
 #[derive(Debug, Parser)]
-#[command(version)]
+#[command(version = VERSION)]
 struct Arguments {
     /// The bitstream: `MakeBits`'s .bit, or the raw bytes in either bit order.
     file: PathBuf,
@@ -39,6 +39,13 @@ enum PackageName {
     Pg132,
 }
 
+/// The version, and the commit a decode names.
+const VERSION: &str = concat!(
+    env!("CARGO_PKG_VERSION"),
+    " (",
+    env!("XC3000_DECODE_COMMIT"),
+    ")"
+);
 const NOT_DECODED: u8 = 1;
 const UNEXPLAINED: u8 = 2;
 

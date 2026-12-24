@@ -90,6 +90,8 @@ pub struct Undriven {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Decoder {
     pub url: String,
+    /// The commit it was built from, `-dirty` if from a changed checkout;
+    /// `v` and the version if from none.
     pub commit: String,
 }
 
@@ -512,8 +514,8 @@ impl Design {
             rows,
             columns,
             decoder: Decoder {
-                url: env!("CARGO_PKG_NAME").to_owned(),
-                commit: format!("v{}", env!("CARGO_PKG_VERSION")),
+                url: env!("CARGO_PKG_REPOSITORY").to_owned(),
+                commit: env!("XC3000_DECODE_COMMIT").to_owned(),
             },
             header: Header {
                 bit_order: match bitstream.order() {
