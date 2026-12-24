@@ -1,6 +1,3 @@
-;: fmode.lca (3042PC84-70), hand-written and hand-routed: a mode-F block
-;: whose functions read E as their fourth input.  The routes are APR's for
-;: t2.lca; APR itself would rewrite the block as mode FG.
 Version 2
 Design 3042PC84 9 0
 Speed -70

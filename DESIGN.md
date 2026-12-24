@@ -48,6 +48,7 @@ program and seeing which bits differ.  Three things make that fast:
 | `pins.py` | each pad's package pin | designs that name blocks by pad and by pin |
 | `make_tables.py` | the tables | all of the above |
 | `rebuild.py` | that a decode is right | MakeBits, building it again |
+| `build_designs.py`, `build_written.py` | nothing: they build `tests/designs` | random designs, and `derive/designs/` |
 
 `die.py` and `grouptest.py` are what the solvers share: where each line
 is cut, and which feature a bit belongs to.  `target/derive/` has every
@@ -119,6 +120,9 @@ bitstream.
   one.  A test holds the count.
 - Every record alone in the blank bitstream decodes to itself.
 - Every design in `tests/designs` decodes to what XACT routed.
+- Every pad of the PG132, which bonds them all, is where the data sheet
+  has it, and the other packages' pins of the same function are the same
+  pads (`tests/data_sheet.rs`).
 - `rebuild.py` writes a decode as an LCA file and has MakeBits build it
   again.  The result must be the bitstream the decode came from, bit for
   bit, but for a function XACT writes another way, which must be the same
@@ -136,10 +140,19 @@ What a bitstream cannot show, and so no decoder can:
 
 ## JSON
 
-The report has the keys smartclock's `netlist.py`, `netstats.py` and
-`lcanet.py` read, with the meanings they need, and can take the place of
-the decode they read today.  It differs in what those do not read:
+The report is what the smartclock project's FPGA tools read
+(<https://github.com/charlieh0tel/smartclock>, `tools/fpga/`): `netlist.py`
+writes it as Verilog.  A change to a key they read breaks them.  What a
+reader may not expect:
 
+- `decoder` is this repository and the commit the decoder was built from,
+  `-dirty` if from a checkout with changes, or `v` and the version if from
+  no checkout.
+- `clbs` and `iobs` have only the blocks that are not as the blank
+  bitstream has them, or are connected.  An I/O block left out is unused,
+  with its pull-up on, as the blank bitstream leaves it.
+- An `equations` entry is a function's shortest sum of products or near
+  it, of the inputs it depends on; `lut` is the table itself.
 - `nets` have `tied`, and `unloaded` too: pins connected to a net that
   their blocks do not use, as MakeBits's tie option leaves them.  They
   are not in `destinations` or a block's `pins`.
@@ -148,7 +161,7 @@ the decode they read today.  It differs in what those do not read:
 - `unexplained` is every bit that is on for no reason a table gives, with
   what is near it, and `account` the count of bits by kind.
 - `header` says how the bitstream was found.
-- `truncatedTraces` is always empty.
+- `truncatedTraces` is always empty: a net is followed to its end.
 - Names are XACT's: the package `PC84`, a clock line `row.A.local.10`, an
   unbonded pad `U3`; `options` are this crate's.
 
@@ -157,6 +170,56 @@ bits made up to whole bytes, less two to four.
 
 `--part` is not needed: a bitstream is an XC3042A's when that explains
 bits the XC3042 does not.
+
+## Where a decoder goes wrong
+
+Each of these is in the tables, or in how they are read, and each is easy
+to have otherwise and still get most designs right:
+
+- In modes F and FGM, as in FG, the fourth input of each function is D or
+  E, by a bit of its own (`fmode`).
+- Whether a block's flip-flop is used, and so its K, EC, RD and DI, can
+  depend on a block elsewhere that takes its output: what is in use is
+  settled before any net is.
+- A net can loop through the switch matrices, and a large one is hundreds
+  of connections deep.
+- An I/O block's pull-up is its control's default, so the bits that would
+  say it are the 3-state control's when the output is used; the data
+  sheet has pull-ups on inputs alone (7-7).
+- A die-edge clock line takes its clock buffer directly, or one of the
+  lines at its corner of the die, and its one inversion serves the input
+  and the output clocks of every block on it (`clocks`, `iobin`).
+- A clock buffer may drive die-edge lines alone, and so no logic block.
+- At the bottom-right corner, `col.M.long.1:row.M.long.1` joins the two
+  edges' Longlines, with a bit for each direction (`corner`, `corner2`).
+- An XC3042A's 3-state buffer takes its input from a line, or from the
+  X or Y of the block beside it, by a bit the XC3042 has not
+  (`cornera`).
+
+The names in parentheses are the designs in `tests/designs` for it.
+
+## XACT's design files
+
+No specification of the LCA format ships with XACT; the CD's examples
+show it, and the reference manual's chapter on XDE names the records.
+What the designs here needed:
+
+- `Design 3042PC84`, `Speed -70`; `Editblk BLOCK` with `Base`, `Config`
+  and `Equate`; `Addnet NAME PIN ...` and `Addpin NAME PIN ...`;
+  `NProgram NAME PIP ...`.  A line ends in CR LF, and one longer than 1023
+  characters is cut and the rest of its pins lost.
+- A connection is `LINE:BLOCK.PIN`, `LINE:LINE`, or a switch matrix's
+  pair, `TILE.20.1.N TILE.20.1.M`, pins 0 to 19.  `-l` or `-s` after one
+  between lines gives its direction: from the first line to the second,
+  or the second to the first.
+- An I/O block is named by its package pin (`P11`) or pad (`PAD7`); a
+  3-state buffer is `TBUF.CD.1`, a pull-up `PU.CA.1`, a clock buffer
+  `GCLK` or `ACLK`, and its dedicated pad `TCLKIN.I` or `BCLKIN.I`.
+- APR swaps a block's pins, so a routed design's inputs are not those it
+  was given, and writes a mode F block of four inputs as mode FG.
+- `makebits -t` ties unused interconnect to a known level, and with `-n`
+  writes the design as tied, with every pin that added.
+- There is no set: a logic block's flip-flops have a direct reset alone.
 
 ## Risks
 

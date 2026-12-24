@@ -1,7 +1,3 @@
-;: corner.lca (3042PC84-70), hand-written and hand-routed, so that the
-;: nets turn the die's bottom-right corner: NA from the right edge's
-;: Longline to the bottom edge's, and NC to P53's output clock by
-;: col.M.local.2
 Version 2
 Design 3042PC84 9 0
 Speed -70

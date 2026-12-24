@@ -1,7 +1,3 @@
-;: corner2.lca (3042PC84-70), hand-written and hand-routed: NB turns the
-;: die's bottom-right corner the other way from corner.lca's NA, from
-;: the bottom edge's Longline to the right edge's, and reaches P53's
-;: output clock by row.M.long.2
 Version 2
 Design 3042PC84 9 0
 Speed -70

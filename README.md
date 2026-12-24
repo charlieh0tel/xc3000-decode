@@ -24,14 +24,12 @@ The JSON names the commit the decoder was built from, and so does
 Every bit's meaning was derived from the output of XACT 6.0.1, Xilinx's
 own software, with nothing taken from any other decoder: `DESIGN.md`.
 
-Every bit's meaning was derived from the output of XACT 6.0.1, Xilinx's
-own software, with nothing taken from any other decoder: `DESIGN.md`.
-
 ## Deriving the tables
 
 `tables/` is generated.  To make it again needs DOSBox-X, Python 3 and
 an XACT 6.0.1 tree, the `XACT` directory of the CD "XACT_STEP_960628",
-which is Xilinx's and is not here:
+which is Xilinx's and is not here.  `derive/fetch.sh` downloads the CD
+from archive.org into `target/xact/` and prints where its trees are:
 
     export XACT_TREE=/path/to/XACT
     derive/all.sh XC3042
@@ -46,8 +44,10 @@ there.
 
 `cargo test` needs no XACT.  `tests/designs/` has designs written for
 this, as XACT routed them, and the bitstreams it made of them;
-`derive/build_designs.py` builds those that are drawn at random; the rest
-are from the smartclock project, whose XACT tools they were written for.
+`derive/build_designs.py` builds those that are drawn at random, and
+`derive/build_written.py` those written by hand, whose sources are in
+`derive/designs/`.  A bitstream built again differs in its header's date
+alone.
 Xilinx's own designs, from the CD's `XAPP` directory, can be checked too,
 and stay in `target/`:
 
@@ -58,6 +58,14 @@ A bitstream whose design is lost is checked by having XACT build the
 decode again, which must give the same bits:
 
     python3 -I derive/rebuild.py design.json design.bit
+
+## Earlier work
+
+Ken Shirriff reverse-engineered the XC2064, the first FPGA, and wrote a
+viewer for its bitstreams (<https://github.com/shirriff/xc2064>);
+Arisotura's XC3000 viewer (<https://github.com/Arisotura/xc3000>) builds
+on it, and decoded this family years before this did.  Nothing here is
+taken from either, but they showed that it could be done.
 
 ## License
 

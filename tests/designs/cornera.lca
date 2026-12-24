@@ -1,6 +1,3 @@
-;: cornera.lca (3042APC84-6), hand-written and hand-routed: corner.lca's
-;: corner on an XC3042A, with CC.X on a Longline by the PIP only the A
-;: parts have, so that the bitstream decodes as one
 Version 2
 Design 3042APC84 9 0
 Speed -6

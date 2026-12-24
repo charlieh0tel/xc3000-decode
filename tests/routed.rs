@@ -14,7 +14,8 @@ use xc3000_decode::io_block::{IoBlock, Storage};
 use xc3000_decode::logic_block::{LogicBlock, Mode};
 use xc3000_decode::part::{Package, Part};
 
-/// The designs `derive/build_designs.py` and the smartclock project wrote.
+/// The designs `derive/build_designs.py` and `derive/build_written.py`
+/// build.
 const DESIGNS: usize = 21;
 
 /// The bitstreams in a directory.
