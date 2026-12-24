@@ -1,0 +1,560 @@
+Design 3042APC84
+Speed -7
+Programorder On
+Addnet N0 TBUF.BD.1.O TBUF.BF.1.O TBUF.BI.1.O PU.BA.1.O PU.BM.1.O AA.D AF.D
+NProgram row.B.long.1:AA.D row.B.long.1:AF.D row.B.long.1:PU.BA.1.O row.B.long.1:PU.BM.1.O row.B.long.1:TBUF.BD.1.O row.B.long.1:TBUF.BF.1.O row.B.long.1:TBUF.BI.1.O
+Addnet N1 TBUF.CB.2.O TBUF.CC.2.O TBUF.CG.2.O PU.CA.2.O PU.CM.2.O BA.B BI.A
+NProgram CA.20.1.0 CA.20.1.14 CI.20.1.0 CI.20.1.14 col.A.local.1:BA.B col.I.local.1:BI.A row.C.long.2:PU.CA.2.O row.C.long.2:PU.CM.2.O row.C.long.2:TBUF.CB.2.O row.C.long.2:TBUF.CC.2.O row.C.long.2:TBUF.CG.2.O col.A.local.1:row.C.long.2 col.I.local.1:row.C.long.2 col.I.local.1:row.C.local.0
+Addnet N2 TBUF.DB.1.O TBUF.DD.1.O TBUF.DL.1.O PU.DA.1.O CA.D CB.D
+NProgram row.D.long.1:CA.D row.D.long.1:CB.D row.D.long.1:PU.DA.1.O row.D.long.1:TBUF.DB.1.O row.D.long.1:TBUF.DD.1.O row.D.long.1:TBUF.DL.1.O
+Addnet N3 TBUF.EC.2.O TBUF.EE.2.O TBUF.EH.2.O PU.EA.2.O PU.EM.2.O DB.C DG.C
+NProgram EB.20.1.1 EB.20.1.14 EH.20.1.6 EH.20.1.17 EI.20.1.5 EI.20.1.18 EJ.20.1.14 EJ.20.1.19 col.B.local.2:DB.C row.E.local.3:DG.C row.E.long.2:PU.EA.2.O row.E.long.2:PU.EM.2.O row.E.long.2:TBUF.EC.2.O row.E.long.2:TBUF.EE.2.O row.E.long.2:TBUF.EH.2.O col.B.local.1:row.E.long.2 col.J.local.1:row.E.long.2 col.I.local.8:row.E.local.1
+Addnet N4 TCLKIN.I GCLK.I
+NProgram GCLK.I:TCLKIN.I
+Addnet N5 GCLK.O EB.K LD.K AA.K LA.K HF.K IF.K FJ.K FH.K
+NProgram col.B.long.0:EB.K col.D.long.0:LD.K col.F.long.0:HF.K col.F.long.0:IF.K col.H.long.0:FH.K col.J.long.0:FJ.K col.A.long.6:AA.K col.A.long.6:LA.K col.B.long.0:GCLK.O col.D.long.0:GCLK.O col.F.long.0:GCLK.O col.H.long.0:GCLK.O col.J.long.0:GCLK.O col.A.long.6:GCLK.O
+Addnet N6 ACLK.O CB.K HL.K DK.K LG.K HD.K KF.K
+NProgram col.B.long.3:CB.K col.D.long.3:HD.K col.F.long.3:KF.K col.G.long.3:LG.K col.K.long.3:DK.K col.L.long.3:HL.K col.B.long.3:ACLK.O col.D.long.3:ACLK.O col.F.long.3:ACLK.O col.G.long.3:ACLK.O col.K.long.3:ACLK.O col.L.long.3:ACLK.O
+Addnet N7 P5.I LA.D LA.E LD.E AF.C
+NProgram KD.20.1.1 KD.20.1.12 HD.20.1.2 HD.20.1.12 JD.20.1.1 JD.20.1.13 GD.20.1.3 GD.20.1.12 LD.20.1.2 LD.20.1.12 ID.20.1.2 ID.20.1.13 FD.20.1.7 FD.20.1.11 MD.20.1.2 MD.20.1.17 AE.20.1.6 AE.20.1.17 MB.20.1.8 MB.20.1.15 MC.20.1.7 MC.20.1.16 MB.20.1.8 MB.20.1.16 AF.20.1.13 AF.20.1.18 col.F.local.2:AF.C col.D.local.3:LD.E row.M.local.4:LA.D row.M.local.5:LA.E row.A.local.2:PAD9.I col.D.long.2:row.A.local.3 col.D.long.2:row.F.local.3 col.D.local.3:row.I.local.0 col.D.local.3:row.L.local.0
+NProgram col.C.local.8:row.M.local.3
+Addnet N8 P7.I EC.B DK.DI HD.B HA.C
+NProgram ED.20.1.1 ED.20.1.6 IB.20.1.5 IB.20.1.19 IC.20.1.5 IC.20.1.19 ED.20.1.6 ED.20.1.19 ID.20.1.6 ID.20.1.19 col.D.long.1:HD.B row.E.local.1:EC.B row.I.local.1:HA.C col.K.local.1:DK.DI row.A.local.2:PAD7.I col.D.long.1:row.A.local.2 col.D.long.1:row.E.local.2 col.D.local.2:row.D.long.2 col.D.long.1:row.I.local.2 col.K.local.1:row.D.long.2 col.D.long.1:row.G.local.6
+Addnet N9 P9.I IF.D IJ.E KF.E CB.RD
+NProgram LF.20.1.5 LF.20.1.18 JH.20.1.5 JH.20.1.18 JF.20.1.6 JF.20.1.18 JG.20.1.6 JG.20.1.18 JI.20.1.5 JI.20.1.19 JJ.20.1.5 JJ.20.1.19 col.B.long.1:CB.RD row.J.local.1:IJ.E row.J.local.2:IF.D row.L.local.1:KF.E col.C.local.1:PAD5.I col.B.long.1:row.A.long.1 col.E.long.1:row.A.long.1 col.C.local.1:row.A.long.1 col.E.long.1:row.J.local.2 col.E.long.1:row.L.local.2 col.E.long.1:row.G.local.6 col.H.local.8:row.J.local.1
+Addnet N10 P16.I EE.E DG.D HD.D HA.A
+NProgram HB.20.1.2 HB.20.1.7 GB.20.1.2 GB.20.1.12 DG.20.1.2 DG.20.1.13 FE.20.1.2 FE.20.1.16 HB.20.1.2 HB.20.1.17 CB.20.1.6 CB.20.1.17 FC.20.1.7 FC.20.1.16 CE.20.1.7 CE.20.1.16 HC.20.1.6 HC.20.1.17 CC.20.1.7 CC.20.1.18 FB.20.1.8 FB.20.1.17 CD.20.1.8 CD.20.1.17 FD.20.1.8 FD.20.1.17 CF.20.1.8 CF.20.1.17 FB.20.1.12 FB.20.1.17 CG.20.1.12 CG.20.1.16 HD.20.1.13 HD.20.1.18 col.D.local.2:HD.D col.G.local.2:DG.D col.E.local.3:EE.E row.H.local.3:HA.A row.C.local.3:PAD92.I col.A.long.4:row.C.local.3
+NProgram col.A.long.4:row.F.local.3 col.B.local.3:row.G.local.0 col.E.local.8:row.C.local.3
+Addnet N11 P19.I EG.A KA.B TBUF.DD.1.T EC.E
+NProgram DD.20.1.0 DD.20.1.14 ED.20.1.0 ED.20.1.18 EB.20.1.7 EB.20.1.16 EC.20.1.6 EC.20.1.17 ED.20.1.5 ED.20.1.18 EE.20.1.5 EE.20.1.19 EF.20.1.5 EF.20.1.19 EC.20.1.12 EC.20.1.17 EG.20.1.14 EG.20.1.19 col.G.local.1:EG.A col.C.local.3:EC.E row.K.local.4:KA.B row.E.local.4:PAD89.I col.D.local.1:TBUF.DD.1.T col.A.long.2:row.E.local.4 col.A.long.2:row.K.local.4 col.D.local.1:row.D.local.0 col.F.local.8:row.E.local.1
+Addnet N12 P21.I EE.D FH.C IF.B GJ.A
+NProgram FE.20.1.3 FE.20.1.10 IF.20.1.1 IF.20.1.12 HF.20.1.2 HF.20.1.13 GE.20.1.4 GE.20.1.15 GF.20.1.8 GF.20.1.12 GC.20.1.9 GC.20.1.15 GF.20.1.8 GF.20.1.15 GD.20.1.9 GD.20.1.15 GB.20.1.9 GB.20.1.16 GE.20.1.9 GE.20.1.15 GH.20.1.8 GH.20.1.15 GI.20.1.7 GI.20.1.16 GH.20.1.9 GH.20.1.15 GG.20.1.9 GG.20.1.16 GJ.20.1.12 GJ.20.1.17 col.F.local.3:IF.B col.E.local.4:EE.D col.J.local.3:GJ.A row.G.local.5:FH.C row.G.local.4:PAD85.I col.F.local.3:row.H.local.0 col.I.local.8:row.G.local.3 col.D.local.8:row.G.local.5
+NProgram col.G.local.8:row.G.local.5
+Addnet N13 P24.I FG.E EG.D P67.O HF.B
+NProgram GG.20.1.2 GG.20.1.12 GL.20.1.0 GL.20.1.14 FG.20.1.8 FG.20.1.12 HG.20.1.2 HG.20.1.17 FL.20.1.6 FL.20.1.14 HD.20.1.7 HD.20.1.16 HB.20.1.8 HB.20.1.16 HE.20.1.6 HE.20.1.17 HC.20.1.8 HC.20.1.16 HF.20.1.7 HF.20.1.18 HF.20.1.14 HF.20.1.18 col.F.local.1:HF.B col.G.local.3:FG.E row.F.local.4:EG.D col.A.local.2:PAD83.I row.F.local.2:PAD34.O row.H.local.4:PAD83.I col.A.local.2:row.G.long.2 col.L.local.1:row.G.long.2 col.D.local.8:row.H.local.3
+Addnet N14 P28.I BA.E IH.C FH.E IA.E
+NProgram EA.20.1.1 EA.20.1.12 DA.20.1.1 DA.20.1.13 FA.20.1.2 FA.20.1.12 GA.20.1.2 GA.20.1.12 CA.20.1.2 CA.20.1.13 IA.20.1.1 IA.20.1.13 HA.20.1.2 HA.20.1.13 JA.20.1.1 JA.20.1.14 HI.20.1.0 HI.20.1.14 JA.20.1.5 JA.20.1.14 JG.20.1.8 JG.20.1.15 JB.20.1.6 JB.20.1.19 JF.20.1.9 JF.20.1.15 JC.20.1.7 JC.20.1.18 JH.20.1.7 JH.20.1.16 JD.20.1.8 JD.20.1.17 JE.20.1.9 JE.20.1.16 GI.20.1.14 GI.20.1.19 col.A.local.3:BA.E row.G.local.1:FH.E row.J.local.1:IA.E row.J.local.3:IH.C col.A.local.1:PAD78.I
+NProgram col.A.local.2:row.H.long.2 col.I.local.1:row.H.long.2 col.A.local.3:row.G.local.0 col.C.local.8:row.J.local.3
+Addnet N15 P29.I LG.C HF.DI DK.E JD.C
+NProgram IF.20.1.3 IF.20.1.10 LG.20.1.3 LG.20.1.10 JF.20.1.4 JF.20.1.10 GI.20.1.4 GI.20.1.10 HF.20.1.8 HF.20.1.11 FI.20.1.9 FI.20.1.10 EJ.20.1.9 EJ.20.1.10 KF.20.1.4 KF.20.1.15 FJ.20.1.4 FJ.20.1.15 HI.20.1.4 HI.20.1.15 EK.20.1.4 EK.20.1.15 KF.20.1.8 KF.20.1.15 KD.20.1.9 KD.20.1.15 KB.20.1.8 KB.20.1.17 KE.20.1.9 KE.20.1.15 KC.20.1.9 KC.20.1.16 HH.20.1.9 HH.20.1.15 HG.20.1.9 HG.20.1.16 KG.20.1.11 KG.20.1.16 col.G.local.5:LG.C col.K.local.5:DK.E row.K.local.5:JD.C col.F.local.4:HF.DI row.K.local.3:PAD76.I
+NProgram col.I.local.8:row.F.local.5 col.E.local.8:row.K.local.5 col.H.local.8:row.H.local.5
+Addnet N16 P30.I IA.D HL.EC DB.B CA.C
+NProgram JA.20.1.3 JA.20.1.10 EB.20.1.4 EB.20.1.10 HA.20.1.4 HA.20.1.10 FB.20.1.4 FB.20.1.10 KA.20.1.4 KA.20.1.10 IA.20.1.4 IA.20.1.11 IM.20.1.1 IM.20.1.12 GA.20.1.9 GA.20.1.10 GB.20.1.4 GB.20.1.15 DB.20.1.10 DB.20.1.15 HM.20.1.13 HM.20.1.18 row.J.long.1:IA.D col.B.local.5:DB.B row.D.local.5:CA.C row.H.local.2:HL.EC col.A.local.5:PAD75.I col.A.local.4:row.J.long.1 col.M.local.3:row.J.long.1 col.A.local.5:row.I.local.0 col.A.local.7:row.G.local.5
+Addnet N17 P34.I AL.C AL.A LG.DI JA.B
+NProgram LB.20.1.3 LB.20.1.10 KB.20.1.3 KB.20.1.11 JB.20.1.7 JB.20.1.11 AL.20.1.7 AL.20.1.11 JB.20.1.11 JB.20.1.16 row.L.long.1:LG.DI row.A.local.3:AL.A col.L.local.4:AL.C row.J.local.4:JA.B col.B.local.5:PAD71.I col.B.long.2:row.A.long.2 col.B.long.2:row.J.local.3 col.B.local.4:row.L.long.1 col.L.local.4:row.A.long.2 col.B.long.2:row.G.local.6
+Addnet N18 P37.I KA.C EG.E IJ.D KC.C
+NProgram KJ.20.1.2 KJ.20.1.12 LJ.20.1.2 LJ.20.1.12 MD.20.1.4 MD.20.1.15 JJ.20.1.8 JJ.20.1.12 LB.20.1.9 LB.20.1.15 MJ.20.1.2 MJ.20.1.18 MD.20.1.8 MD.20.1.15 LC.20.1.9 LC.20.1.15 AH.20.1.7 AH.20.1.17 ME.20.1.7 ME.20.1.16 MF.20.1.6 MF.20.1.17 AI.20.1.8 AI.20.1.17 MG.20.1.6 MG.20.1.18 MH.20.1.6 MH.20.1.18 MI.20.1.6 MI.20.1.18 LD.20.1.10 LD.20.1.15 col.G.long.2:EG.E row.J.local.4:IJ.D row.L.local.5:KA.C row.L.local.5:KC.C row.M.local.4:PAD66.I col.G.long.2:row.A.local.3 col.I.long.3:row.A.local.4
+NProgram col.I.long.3:row.M.local.2 col.J.local.3:row.L.local.0 col.C.local.8:row.L.local.5
+Addnet N19 P39.I CI.D KF.DI LD.EC JA.D
+NProgram LC.20.1.0 LC.20.1.5 LE.20.1.2 LE.20.1.11 KE.20.1.8 KE.20.1.12 KB.20.1.6 KB.20.1.18 KG.20.1.8 KG.20.1.15 KH.20.1.7 KH.20.1.16 LD.20.1.6 LD.20.1.19 DI.20.1.8 DI.20.1.17 KF.20.1.9 KF.20.1.16 KC.20.1.14 KC.20.1.18 LE.20.1.14 LE.20.1.18 row.D.local.4:CI.D row.K.local.2:JA.D row.L.local.2:LD.EC row.K.local.5:KF.DI col.E.local.1:PAD64.I col.E.local.4:PAD64.I col.H.long.2:row.D.local.3 col.H.long.2:row.K.local.3 col.H.long.2:row.G.local.6 col.C.local.1:row.L.local.0
+Addnet N20 P40.I CI.A LG.E TBUF.BI.1.I AJ.E
+NProgram BI.20.1.3 BI.20.1.7 BJ.20.1.2 BJ.20.1.17 CI.20.1.5 CI.20.1.18 MH.20.1.8 MH.20.1.15 MF.20.1.9 MF.20.1.15 BI.20.1.7 BI.20.1.18 MG.20.1.9 MG.20.1.15 row.C.local.1:CI.A col.J.local.3:AJ.E row.M.local.5:LG.E row.M.local.5:PAD63.I col.I.local.4:TBUF.BI.1.I col.H.long.1:row.B.local.2 col.H.long.1:row.C.local.2 col.H.long.1:row.G.local.6 col.H.long.1:row.M.local.4
+Addnet N21 P45.I LA.C LD.A IJ.B IG.C
+NProgram JF.20.1.3 JF.20.1.7 JE.20.1.2 JE.20.1.13 KE.20.1.1 KE.20.1.14 KH.20.1.2 KH.20.1.12 LH.20.1.2 LH.20.1.13 MD.20.1.1 MD.20.1.16 LD.20.1.5 LD.20.1.13 IE.20.1.8 IE.20.1.12 LE.20.1.0 LE.20.1.19 JJ.20.1.2 JJ.20.1.16 JH.20.1.8 JH.20.1.12 MB.20.1.7 MB.20.1.17 MC.20.1.8 MC.20.1.17 JG.20.1.7 JG.20.1.17 JI.20.1.8 JI.20.1.16 IF.20.1.11 IF.20.1.16 JH.20.1.12 JH.20.1.17 col.J.local.3:IJ.B row.L.local.1:LD.A row.J.local.3:IG.C row.M.local.3:LA.C col.H.local.2:PAD59.I col.E.local.3:row.J.local.0
+NProgram col.D.local.8:row.L.local.1 col.F.local.8:row.J.local.3
+Addnet N22 P48.I FJ.E HA.B LA.B TBUF.BD.1.I
+NProgram MI.20.1.1 MI.20.1.8 LA.20.1.6 LA.20.1.14 AB.20.1.7 AB.20.1.18 AC.20.1.8 AC.20.1.17 GJ.20.1.5 GJ.20.1.18 AD.20.1.11 AD.20.1.16 col.A.long.3:HA.B col.A.long.3:LA.B row.G.local.1:FJ.E row.M.local.4:PAD56.I col.D.local.4:TBUF.BD.1.I col.A.long.3:row.A.local.2 col.A.local.1:row.L.long.2 col.I.long.1:row.G.local.2 col.A.long.3:row.L.local.2 col.A.long.3:row.G.local.6 col.I.local.2:row.L.long.2 col.I.long.1:row.M.local.4
+Addnet N23 P50.I P84.T LD.D CI.C TBUF.EE.2.I
+NProgram GE.20.1.2 GE.20.1.7 FE.20.1.1 FE.20.1.12 LK.20.1.7 LK.20.1.11 AI.20.1.7 AI.20.1.16 AH.20.1.8 AH.20.1.16 AJ.20.1.6 AJ.20.1.17 DJ.20.1.6 DJ.20.1.17 LK.20.1.7 LK.20.1.18 LF.20.1.12 LF.20.1.17 row.M.long.1:LD.D row.D.local.3:CI.C col.K.local.4:PAD52.I row.A.local.4:PAD13.T col.E.local.2:TBUF.EE.2.I col.J.long.1:row.A.local.2 col.J.long.1:row.D.local.2 col.E.long.2:row.G.local.3 col.F.local.3:row.M.long.1 col.E.long.2:row.L.local.3 col.J.long.1:row.L.local.2 col.J.long.1:row.G.local.6
+NProgram col.K.local.4:row.M.long.1 col.E.local.3:row.G.local.0
+Addnet N24 P51.I EE.B HL.E HA.D AA.DI
+NProgram IK.20.1.3 IK.20.1.7 BA.20.1.3 BA.20.1.10 CA.20.1.4 CA.20.1.10 DA.20.1.4 DA.20.1.10 EA.20.1.4 EA.20.1.10 FA.20.1.4 FA.20.1.10 GA.20.1.4 GA.20.1.11 GE.20.1.0 GE.20.1.13 HE.20.1.1 HE.20.1.12 HA.20.1.3 HA.20.1.12 FE.20.1.0 FE.20.1.14 IL.20.1.2 IL.20.1.12 JL.20.1.2 JL.20.1.12 KL.20.1.2 KL.20.1.12 LL.20.1.2 LL.20.1.13 IL.20.1.12 IL.20.1.17 row.I.long.1:HA.D col.E.local.1:EE.B col.L.local.3:HL.E col.A.local.4:AA.DI col.L.local.2:PAD51.I col.A.local.3:row.I.long.1 col.E.local.3:row.I.long.1
+NProgram col.K.local.4:row.I.long.1 col.A.local.5:row.C.local.0 col.A.local.5:row.F.local.0 col.L.local.3:row.K.local.0 col.K.local.8:row.I.local.3
+Addnet N25 P58.I AL.B AL.D HD.RD JD.D
+NProgram KK.20.1.3 KK.20.1.7 JD.20.1.2 JD.20.1.12 ID.20.1.3 ID.20.1.12 KL.20.1.6 KL.20.1.17 col.L.long.1:AL.B row.K.long.1:JD.D row.B.local.2:AL.D col.D.local.4:HD.RD row.K.local.2:PAD44.I col.L.long.1:row.B.local.2 col.D.local.3:row.K.long.1 col.L.long.1:row.K.local.2 col.K.local.4:row.K.long.1 col.L.long.1:row.G.local.6
+Addnet N26 P72.I GG.C FH.EC AJ.B DG.A
+NProgram BJ.20.1.4 BJ.20.1.9 GG.20.1.1 GG.20.1.13 CH.20.1.4 CH.20.1.11 EG.20.1.3 EG.20.1.12 FG.20.1.2 FG.20.1.13 DG.20.1.7 DG.20.1.11 FG.20.1.5 FG.20.1.13 BH.20.1.9 BH.20.1.10 DH.20.1.3 DH.20.1.17 BK.20.1.8 BK.20.1.15 BI.20.1.9 BI.20.1.15 BJ.20.1.9 BJ.20.1.15 BL.20.1.8 BL.20.1.16 FH.20.1.6 FH.20.1.19 col.G.local.2:GG.C row.D.local.3:DG.A col.J.local.5:AJ.B row.F.local.2:FH.EC row.B.local.4:PAD26.I col.G.local.3:row.F.local.0 col.G.local.8:row.F.local.1 col.H.local.8:row.B.local.5
+Addnet N27 P76.I IF.DI FG.A EI.B AJ.C
+NProgram GH.20.1.2 GH.20.1.11 HH.20.1.3 HH.20.1.10 FH.20.1.3 FH.20.1.12 EH.20.1.7 EH.20.1.11 IH.20.1.4 IH.20.1.15 FH.20.1.3 FH.20.1.17 BL.20.1.0 BL.20.1.19 BJ.20.1.5 BJ.20.1.18 EI.20.1.6 EI.20.1.17 IG.20.1.9 IG.20.1.15 BK.20.1.5 BK.20.1.19 col.I.long.1:EI.B row.B.local.1:AJ.C row.F.local.3:FG.A row.I.local.5:IF.DI col.L.local.1:PAD23.I col.I.long.1:row.B.local.2 col.I.long.1:row.E.local.2 col.H.local.3:row.G.local.0
+Addnet N28 P84.I AF.E KA.E LA.DI CA.B
+NProgram BF.20.1.2 BF.20.1.13 LA.20.1.7 LA.20.1.11 AF.20.1.7 AF.20.1.12 CF.20.1.1 CF.20.1.19 CB.20.1.5 CB.20.1.18 CD.20.1.5 CD.20.1.18 AG.20.1.6 AG.20.1.17 LB.20.1.6 LB.20.1.17 CE.20.1.5 CE.20.1.19 CC.20.1.6 CC.20.1.19 LC.20.1.6 LC.20.1.18 LB.20.1.6 LB.20.1.19 row.C.local.2:CA.B col.F.local.3:AF.E row.L.local.1:KA.E col.A.local.4:LA.DI row.A.local.2:PAD13.I col.C.long.1:row.C.local.2 col.C.long.1:row.L.local.2 col.C.long.1:row.G.local.6 col.F.local.3:row.B.local.0 col.D.local.8:row.C.local.1
+Addnet N29 AA.Y P72.T AA.B BA.A
+NProgram AA.Y:BA.A BM.20.1.0 BM.20.1.15 BM.20.1.4 BM.20.1.15 AB.20.1.13 AB.20.1.19 row.A.local.1:AA.B col.B.local.2:AA.Y col.M.local.5:PAD26.T col.B.local.2:row.A.long.3 col.M.local.1:row.A.long.3
+Addnet N30 AA.X TBUF.CB.2.T AA.C TBUF.CC.2.T AA.E
+NProgram CB.20.1.4 CB.20.1.9 BB.20.1.3 BB.20.1.10 CB.20.1.4 CB.20.1.10 BB.20.1.5 BB.20.1.19 CC.20.1.10 CC.20.1.15 row.B.local.1:AA.C row.B.local.1:AA.E col.B.local.4:AA.X row.B.local.1:AA.X col.B.local.5:TBUF.CB.2.T col.C.local.5:TBUF.CC.2.T
+Addnet N31 AF.Y AF.A AF.B
+NProgram AG.20.1.10 AG.20.1.19 row.A.local.1:AF.A row.A.local.1:AF.B col.G.local.5:AF.Y
+Addnet N32 AF.X P83.O P84.O TBUF.CG.2.T
+NProgram CG.20.1.4 CG.20.1.10 BG.20.1.9 BG.20.1.10 AG.20.1.5 AG.20.1.14 col.G.local.1:AF.X row.B.local.5:AF.X col.G.local.1:PAD13.O row.A.local.1:PAD14.O col.G.local.5:TBUF.CG.2.T
+Addnet N33 AJ.Y BI.D BI.B
+NProgram BI.20.1.8 BI.20.1.11 BK.20.1.2 BK.20.1.16 BJ.20.1.8 BJ.20.1.16 col.I.local.4:BI.D row.B.local.4:BI.B col.K.local.3:AJ.Y
+Addnet N34 AJ.X CI.E
+NProgram BK.20.1.0 BK.20.1.14 CJ.20.1.5 CJ.20.1.13 CK.20.1.0 CK.20.1.19 DJ.20.1.1 DJ.20.1.19 row.D.local.1:CI.E col.K.local.1:AJ.X col.K.local.1:row.B.local.0 col.J.local.8:row.C.local.1
+Addnet N37 BA.Y AA.A
+NProgram BB.20.1.2 BB.20.1.12 AB.20.1.12 AB.20.1.17 row.A.local.3:AA.A col.B.local.3:BA.Y
+Addnet N38 BA.X DB.A
+NProgram DC.20.1.2 DC.20.1.7 CB.20.1.3 CB.20.1.8 DB.20.1.6 DB.20.1.14 DC.20.1.7 DC.20.1.18 CC.20.1.12 CC.20.1.16 col.B.local.1:DB.A col.B.local.4:BA.X
+Addnet N40 BI.X P39.O BI.C
+NProgram CG.20.1.2 CG.20.1.7 BG.20.1.2 BG.20.1.12 AF.20.1.8 AF.20.1.16 CJ.20.1.9 CJ.20.1.15 CH.20.1.8 CH.20.1.17 CI.20.1.9 CI.20.1.16 AG.20.1.12 AG.20.1.16 row.C.local.5:BI.C row.C.local.5:BI.X col.E.long.3:PAD64.O col.E.long.3:row.A.local.4 col.G.local.3:row.C.local.0 col.I.local.8:row.C.local.5
+Addnet N42 CA.X CB.B CB.A
+NProgram CA.X:CB.B DA.20.1.3 DA.20.1.8 CA.20.1.8 CA.20.1.11 CB.20.1.7 CB.20.1.16 DB.20.1.9 DB.20.1.16 row.C.local.3:CB.A row.D.local.5:CA.X col.B.local.8:row.C.local.3
+Addnet N43 CB.Y TBUF.CC.2.I EC.A AA.RD TBUF.BD.1.T
+NProgram CC.20.1.1 CC.20.1.13 EC.20.1.0 EC.20.1.14 DC.20.1.1 DC.20.1.14 BC.20.1.6 BC.20.1.13 BD.20.1.0 BD.20.1.18 BB.20.1.6 BB.20.1.17 BC.20.1.13 BC.20.1.18 col.C.local.1:EC.A col.C.local.2:CB.Y row.B.local.3:AA.RD col.C.local.2:TBUF.CC.2.I col.D.local.1:TBUF.BD.1.T
+Addnet N44 CB.X TBUF.EC.2.T EB.A TBUF.EC.2.I AA.EC
+NProgram BA.20.1.2 BA.20.1.8 DC.20.1.3 DC.20.1.10 DC.20.1.0 DC.20.1.13 EC.20.1.4 EC.20.1.10 EC.20.1.1 EC.20.1.13 CC.20.1.4 CC.20.1.11 EC.20.1.1 EC.20.1.19 BB.20.1.9 BB.20.1.16 BC.20.1.10 BC.20.1.15 row.E.local.1:EB.A col.C.local.1:CB.X col.C.local.4:CB.X col.A.local.3:AA.EC col.C.local.2:TBUF.EC.2.I col.C.local.5:TBUF.EC.2.T col.B.local.8:row.B.local.5
+Addnet N45 CI.Y AJ.A
+NProgram BJ.20.1.0 BJ.20.1.13 CJ.20.1.1 CJ.20.1.12 col.J.local.1:AJ.A col.J.local.3:CI.Y
+Addnet N46 CI.X TBUF.CG.2.I AJ.D ACLK.I
+NProgram CJ.20.1.0 CJ.20.1.14 CG.20.1.5 CG.20.1.13 BJ.20.1.6 BJ.20.1.14 CH.20.1.5 CH.20.1.19 DL.20.1.5 DL.20.1.18 CI.20.1.6 CI.20.1.19 DK.20.1.6 DK.20.1.19 CJ.20.1.14 CJ.20.1.18 col.M.long.2:ACLK.I row.B.local.2:AJ.D col.J.local.1:CI.X row.D.local.1:CI.X col.G.local.2:TBUF.CG.2.I col.M.long.2:row.D.local.1 col.M.long.2:row.G.local.6 col.G.local.8:row.C.local.1
+Addnet N47 DB.X EB.B
+NProgram EA.20.1.0 EA.20.1.5 EA.20.1.0 EA.20.1.9 EB.20.1.9 EB.20.1.15 EC.20.1.9 EC.20.1.15 EB.20.1.6 EB.20.1.19 row.E.local.2:EB.B row.E.local.5:DB.X col.B.local.8:row.E.local.5
+Addnet N48 DB.Y CB.E TBUF.DB.1.T BA.C
+NProgram DB.20.1.2 DB.20.1.7 DB.20.1.0 DB.20.1.18 DB.20.1.7 DB.20.1.18 DC.20.1.8 DC.20.1.17 CB.20.1.14 CB.20.1.19 col.B.local.3:CB.E row.C.local.1:BA.C row.D.local.4:DB.Y col.B.local.1:TBUF.DB.1.T col.B.local.3:row.D.local.0
+Addnet N49 DG.Y P37.T EI.A FH.A TBUF.BI.1.T
+NProgram EH.20.1.1 EH.20.1.5 BI.20.1.0 BI.20.1.13 CI.20.1.1 CI.20.1.12 DI.20.1.2 DI.20.1.16 FI.20.1.0 FI.20.1.19 DG.20.1.6 DG.20.1.17 ME.20.1.6 ME.20.1.18 MF.20.1.7 MF.20.1.18 DH.20.1.13 DH.20.1.18 EI.20.1.14 EI.20.1.19 col.I.local.1:EI.A row.F.local.1:FH.A col.H.local.2:DG.Y row.D.local.4:DG.Y row.M.local.2:PAD66.T col.I.local.1:TBUF.BI.1.T col.F.long.2:row.D.local.3 col.F.long.2:row.M.local.3 col.F.long.2:row.G.local.6 col.I.local.1:row.F.local.0 col.F.local.8:row.M.local.3
+Addnet N50 DG.X EI.C TBUF.BF.1.T TBUF.BF.1.I
+NProgram AF.20.1.6 AF.20.1.17 DG.20.1.5 DG.20.1.18 EI.20.1.10 EI.20.1.15 AF.20.1.11 AF.20.1.17 DH.20.1.14 DH.20.1.19 col.I.local.5:EI.C col.H.local.1:DG.X row.E.local.5:DG.X col.F.long.1:TBUF.BF.1.T col.F.local.4:TBUF.BF.1.I col.F.long.1:row.A.local.2 col.F.long.1:row.D.local.2
+Addnet N51 DK.X DK.C
+NProgram EL.20.1.9 EL.20.1.15 row.E.local.5:DK.C row.E.local.5:DK.X
+Addnet N53 EB.Y EB.E TBUF.CB.2.I P28.T DB.D
+NProgram DB.D:EB.Y DB.20.1.1 DB.20.1.12 EB.20.1.2 EB.20.1.12 FB.20.1.2 FB.20.1.13 EB.20.1.8 EB.20.1.12 GB.20.1.1 GB.20.1.19 EC.20.1.8 EC.20.1.16 col.B.local.3:EB.E row.E.local.4:EB.Y col.A.long.1:PAD78.T col.B.local.2:TBUF.CB.2.I col.A.long.1:row.G.local.1
+Addnet N54 EB.X TBUF.DB.1.I CB.C
+NProgram DB.20.1.3 DB.20.1.8 EC.20.1.3 EC.20.1.11 DC.20.1.11 DC.20.1.16 col.B.local.4:CB.C col.C.local.4:EB.X col.B.local.4:TBUF.DB.1.I
+Addnet N55 EC.Y P79.O EC.C
+NProgram CD.20.1.3 CD.20.1.10 DD.20.1.4 DD.20.1.10 ED.20.1.4 ED.20.1.10 BJ.20.1.1 BJ.20.1.12 FD.20.1.4 FD.20.1.15 row.F.local.5:EC.C col.D.local.5:EC.Y col.J.local.2:PAD18.O col.D.local.4:row.C.long.1 col.J.local.3:row.C.long.1
+Addnet N56 EC.X CA.A P70.O EB.C EB.D
+NProgram EC.X:EB.C DA.20.1.2 DA.20.1.12 ED.20.1.3 ED.20.1.11 DM.20.1.2 DM.20.1.12 FD.20.1.0 FD.20.1.19 FC.20.1.5 FC.20.1.18 col.A.local.3:CA.A row.F.local.2:EB.D col.D.local.1:EC.X col.D.local.4:EC.X col.M.local.3:PAD30.O col.A.local.3:row.E.long.1 col.D.local.4:row.E.long.1 col.M.local.3:row.E.long.1 col.A.local.3:row.D.local.0
+Addnet N57 EE.Y TBUF.EE.2.T EC.D
+NProgram FE.20.1.4 FE.20.1.9 FF.20.1.4 FF.20.1.15 FE.20.1.9 FE.20.1.15 FD.20.1.9 FD.20.1.16 row.F.local.4:EC.D col.F.local.5:EE.Y col.E.local.5:TBUF.EE.2.T
+Addnet N58 EE.X TBUF.DD.1.I FG.C
+NProgram ED.20.1.2 ED.20.1.7 DD.20.1.3 DD.20.1.12 EE.20.1.6 EE.20.1.17 FG.20.1.10 FG.20.1.15 EF.20.1.14 EF.20.1.18 col.G.local.5:FG.C col.F.local.1:EE.X row.F.local.5:EE.X col.D.local.4:TBUF.DD.1.I col.D.local.8:row.E.local.3
+Addnet N59 EG.Y FG.B GG.B EG.B DG.B
+NProgram EG.20.1.6 EG.20.1.17 EH.20.1.8 EH.20.1.16 EG.20.1.8 EG.20.1.17 col.G.long.1:DG.B col.G.long.1:EG.B col.G.long.1:FG.B col.G.long.1:GG.B row.E.local.4:EG.Y col.G.long.1:row.E.local.2 col.G.long.1:row.G.local.6
+Addnet N60 EG.X EE.A FH.D P30.T
+NProgram LA.20.1.2 LA.20.1.8 FH.20.1.0 FH.20.1.13 EE.20.1.7 EE.20.1.16 EF.20.1.6 EF.20.1.17 LC.20.1.7 LC.20.1.16 EG.20.1.5 EG.20.1.18 LB.20.1.8 LB.20.1.16 ED.20.1.8 ED.20.1.17 EH.20.1.14 EH.20.1.19 col.H.local.2:FH.D row.E.local.3:EE.A col.H.local.1:EG.X col.A.local.3:PAD75.T col.C.long.2:row.E.local.3 col.C.long.2:row.L.local.3 col.C.long.2:row.G.local.6
+Addnet N61 EI.Y P78.O FG.D DK.B
+NProgram BJ.20.1.3 BJ.20.1.10 FJ.20.1.1 FJ.20.1.12 EJ.20.1.2 EJ.20.1.12 CJ.20.1.4 CJ.20.1.11 DJ.20.1.3 DJ.20.1.12 GJ.20.1.2 GJ.20.1.16 DJ.20.1.8 DJ.20.1.12 DK.20.1.8 DK.20.1.16 GH.20.1.7 GH.20.1.18 GI.20.1.8 GI.20.1.17 row.G.local.2:FG.D row.D.local.4:DK.B col.J.local.2:EI.Y col.J.local.3:EI.Y col.J.local.4:PAD19.O
+Addnet N62 EI.X FH.DI CI.B
+NProgram FJ.20.1.3 FJ.20.1.8 DI.20.1.4 DI.20.1.9 EJ.20.1.4 EJ.20.1.11 FI.20.1.8 FI.20.1.15 FJ.20.1.8 FJ.20.1.16 DJ.20.1.10 DJ.20.1.15 col.I.local.5:CI.B col.J.local.4:EI.X row.F.local.5:FH.DI
+Addnet N63 FG.X TBUF.EH.2.I EE.C
+NProgram FH.20.1.1 FH.20.1.14 FF.20.1.5 FF.20.1.19 FG.20.1.6 FG.20.1.19 FH.20.1.14 FH.20.1.18 row.F.local.1:EE.C col.H.local.1:FG.X col.H.local.2:TBUF.EH.2.I
+Addnet N64 FG.Y GG.A DG.E
+NProgram FG.Y:GG.A FG.20.1.4 FG.20.1.9 EG.20.1.4 EG.20.1.10 FH.20.1.10 FH.20.1.15 col.G.local.5:DG.E col.H.local.5:FG.Y
+Addnet N65 FH.Y FJ.A GJ.D
+NProgram GJ.20.1.0 GJ.20.1.13 FI.20.1.5 FI.20.1.13 FJ.20.1.14 FJ.20.1.19 col.J.local.1:FJ.A col.J.local.2:GJ.D col.I.local.2:FH.Y col.J.local.1:row.G.local.0
+Addnet N66 FH.X FJ.D
+NProgram GJ.20.1.8 GJ.20.1.15 row.G.local.4:FJ.D row.G.local.5:FH.X
+Addnet N67 FJ.X FJ.B DK.A DK.D
+NProgram DK.20.1.2 DK.20.1.12 FK.20.1.0 FK.20.1.14 DK.20.1.2 DK.20.1.13 EK.20.1.1 EK.20.1.14 FK.20.1.14 FK.20.1.19 col.K.local.2:DK.D col.K.local.3:DK.A row.F.local.1:FJ.B col.K.local.1:FJ.X
+Addnet N68 FJ.Y TBUF.DL.1.T TBUF.DL.1.I P61.O FJ.DI
+NProgram HL.20.1.4 HL.20.1.9 DL.20.1.0 DL.20.1.13 EL.20.1.1 EL.20.1.12 GL.20.1.3 GL.20.1.10 EL.20.1.2 EL.20.1.12 DL.20.1.3 DL.20.1.12 FL.20.1.2 FL.20.1.16 FK.20.1.8 FK.20.1.15 FL.20.1.11 FL.20.1.16 row.F.local.4:FJ.Y row.F.local.5:FJ.DI row.H.local.5:PAD39.O col.L.local.4:TBUF.DL.1.I col.L.local.1:TBUF.DL.1.T col.L.local.3:row.E.local.0
+Addnet N69 GG.Y HF.E IH.D IG.D EG.C
+NProgram GG.20.1.3 GG.20.1.8 HF.20.1.4 HF.20.1.10 FG.20.1.3 FG.20.1.11 HH.20.1.2 HH.20.1.12 IH.20.1.2 IH.20.1.13 IG.20.1.7 IG.20.1.11 GF.20.1.9 GF.20.1.10 IH.20.1.2 IH.20.1.17 GG.20.1.8 GG.20.1.15 GH.20.1.12 GH.20.1.16 col.H.local.2:IH.D col.G.local.4:EG.C col.G.local.4:IG.D col.F.local.5:HF.E col.H.local.3:GG.Y
+Addnet N70 GG.X GG.D HF.A
+NProgram HH.20.1.5 HH.20.1.18 HG.20.1.6 HG.20.1.19 row.H.local.1:HF.A row.H.local.2:GG.D row.H.local.1:GG.X
+Addnet N71 GJ.Y GJ.C P76.O GJ.E
+NProgram GK.20.1.1 GK.20.1.13 FK.20.1.6 FK.20.1.13 HK.20.1.1 HK.20.1.19 AL.20.1.6 AL.20.1.18 row.H.local.1:GJ.C row.H.local.1:GJ.E col.K.local.2:GJ.Y row.A.local.2:PAD23.O col.K.long.1:row.A.local.2 col.K.long.1:row.F.local.2
+Addnet N72 GJ.X IH.B GJ.B EI.D TBUF.EH.2.T
+NProgram GJ.20.1.1 GJ.20.1.6 HK.20.1.3 HK.20.1.10 FH.20.1.4 FH.20.1.11 FH.20.1.7 FH.20.1.11 IK.20.1.4 IK.20.1.15 FI.20.1.6 FI.20.1.17 II.20.1.8 II.20.1.16 IJ.20.1.9 IJ.20.1.16 FJ.20.1.13 FJ.20.1.18 GK.20.1.14 GK.20.1.18 row.F.local.2:EI.D row.G.local.2:GJ.B row.I.local.4:IH.B col.K.local.1:GJ.X col.K.local.4:GJ.X col.H.local.5:TBUF.EH.2.T col.H.local.8:row.F.local.3
+Addnet N73 HA.Y P28.O
+NProgram IB.20.1.4 IB.20.1.10 JB.20.1.4 JB.20.1.15 col.B.local.5:HA.Y row.J.local.5:PAD78.O
+Addnet N74 HA.X IA.C P27.O HA.E JA.C
+NProgram IB.20.1.3 IB.20.1.17 col.A.long.4:IA.C col.A.long.4:JA.C col.A.long.4:HA.E col.B.local.4:HA.X row.I.local.3:PAD80.O col.A.long.4:row.I.local.3
+Addnet N75 HD.X HF.C HD.E
+NProgram IE.20.1.5 IE.20.1.19 IF.20.1.5 IF.20.1.19 row.I.local.1:HF.C row.I.local.1:HD.E row.I.local.1:HD.X
+Addnet N77 HF.Y IG.E HD.EC
+NProgram IG.20.1.4 IG.20.1.10 HE.20.1.8 HE.20.1.15 HF.20.1.9 HF.20.1.16 HG.20.1.10 HG.20.1.15 col.G.local.5:IG.E col.G.local.5:HF.Y row.H.local.5:HD.EC
+Addnet N78 HF.X HD.A
+NProgram HE.20.1.5 HE.20.1.19 HF.20.1.6 HF.20.1.19 HG.20.1.14 HG.20.1.18 row.H.local.1:HD.A col.G.local.1:HF.X
+Addnet N79 HL.X HL.A
+NProgram HM.20.1.14 HM.20.1.19 row.H.local.1:HL.A col.M.local.1:HL.X
+Addnet N80 HL.Y P37.O
+NProgram HM.20.1.12 HM.20.1.17 col.M.local.3:HL.Y col.D.local.4:PAD66.O col.L.long.2:row.M.long.2 col.D.local.4:row.M.long.2 col.L.long.2:row.H.local.3
+Addnet N81 IA.Y JA.A
+NProgram IA.Y:JA.A
+Addnet N82 IA.X KA.D
+NProgram JA.20.1.2 JA.20.1.11 KA.20.1.3 KA.20.1.11 IA.20.1.8 IA.20.1.12 IB.20.1.11 IB.20.1.16 col.A.local.4:KA.D col.B.local.4:IA.X col.A.local.3:row.J.local.0
+Addnet N83 IF.X P76.T IF.E IG.B KE.B
+NProgram IF.X:IG.B KF.20.1.1 KF.20.1.5 JF.20.1.5 JF.20.1.13 KF.20.1.5 KF.20.1.18 AL.20.1.8 AL.20.1.16 JG.20.1.5 JG.20.1.19 AK.20.1.8 AK.20.1.17 JJ.20.1.7 JJ.20.1.17 JH.20.1.6 JH.20.1.19 JI.20.1.7 JI.20.1.18 row.J.local.1:IF.E row.K.local.2:KE.B row.J.local.1:IF.X row.A.local.4:PAD23.T col.J.long.2:row.A.local.3 col.J.long.2:row.J.local.3 col.J.long.2:row.G.local.6 col.I.local.8:row.J.local.3
+Addnet N84 IF.Y HD.C JD.A HF.D
+NProgram HF.D:IF.Y JG.20.1.2 JG.20.1.16 IF.20.1.8 IF.20.1.15 JE.20.1.5 JE.20.1.18 IE.20.1.9 IE.20.1.15 JE.20.1.5 JE.20.1.19 JE.20.1.7 JE.20.1.18 JF.20.1.8 JF.20.1.17 IG.20.1.12 IG.20.1.16 row.J.local.1:JD.A row.I.local.5:HD.C col.G.local.3:IF.Y
+Addnet N85 IG.Y IH.E
+NProgram col.H.local.3:IH.E col.H.local.3:IG.Y
+Addnet N86 IG.X HF.RD HF.EC
+NProgram IF.20.1.2 IF.20.1.7 IG.20.1.8 IG.20.1.17 IH.20.1.11 IH.20.1.16 col.H.local.4:IG.X col.F.local.3:HF.EC row.I.local.3:HF.RD
+Addnet N87 IH.Y GG.E P39.T
+NProgram II.20.1.2 II.20.1.12 MG.20.1.7 MG.20.1.16 MF.20.1.8 MF.20.1.16 HH.20.1.8 HH.20.1.17 HI.20.1.12 HI.20.1.16 col.G.long.2:GG.E col.I.local.3:IH.Y row.M.local.4:PAD64.T col.G.long.2:row.H.local.3 col.G.long.2:row.M.local.3
+Addnet N88 IH.X IJ.A IG.A IJ.C IH.A
+NProgram II.20.1.0 II.20.1.13 II.20.1.0 II.20.1.14 JJ.20.1.4 JJ.20.1.15 row.I.long.2:IG.A row.I.long.2:IH.A row.I.long.2:IJ.A col.J.local.5:IJ.C col.I.local.1:IH.X row.J.local.5:IH.X col.I.local.2:row.I.long.2
+Addnet N89 IJ.Y HL.C HL.RD
+NProgram IL.20.1.7 IL.20.1.16 row.I.local.3:HL.C row.I.local.4:IJ.Y row.I.local.3:HL.RD
+Addnet N90 IJ.X HL.DI HL.D
+NProgram IL.20.1.3 IL.20.1.10 JL.20.1.4 JL.20.1.15 col.L.local.4:HL.D row.J.local.5:IJ.X col.L.local.4:HL.DI
+Addnet N91 JA.Y P46.O KA.A IA.A
+NProgram JA.Y:KA.A JA.20.1.0 JA.20.1.6 LB.20.1.0 LB.20.1.14 KB.20.1.1 KB.20.1.14 JB.20.1.13 JB.20.1.18 col.A.local.1:IA.A col.B.local.2:JA.Y row.M.long.3:PAD58.O col.B.local.1:row.M.long.3 col.G.local.6:row.M.long.3
+Addnet N92 JA.X IA.B
+NProgram JB.20.1.0 JB.20.1.14 IB.20.1.14 IB.20.1.18 col.B.local.1:JA.X row.I.local.2:IA.B
+Addnet N93 JD.Y KF.B JD.E
+NProgram KF.20.1.3 KF.20.1.10 JE.20.1.8 JE.20.1.17 JF.20.1.11 JF.20.1.16 col.D.long.2:JD.E col.F.local.5:KF.B row.J.local.4:JD.Y col.D.long.2:row.J.local.3
+Addnet N94 JD.X HD.DI P29.T KE.A
+NProgram KD.20.1.0 KD.20.1.5 ID.20.1.0 ID.20.1.14 JD.20.1.0 JD.20.1.14 KA.20.1.5 KA.20.1.14 KB.20.1.5 KB.20.1.19 KC.20.1.5 KC.20.1.19 KD.20.1.5 KD.20.1.19 KE.20.1.5 KE.20.1.19 row.K.local.1:KE.A row.K.local.1:JD.X col.D.local.1:HD.DI col.A.local.1:PAD76.T col.D.local.1:row.J.local.0 col.C.local.8:row.K.local.1
+Addnet N96 KA.Y LA.A KC.D P30.O
+NProgram KA.Y:LA.A LB.20.1.1 LB.20.1.5 KA.20.1.2 KA.20.1.13 KB.20.1.2 KB.20.1.13 JA.20.1.7 JA.20.1.12 LC.20.1.1 LC.20.1.19 JB.20.1.12 JB.20.1.17 col.C.local.2:KC.D col.B.local.2:KA.Y col.A.local.2:PAD75.O
+Addnet N99 KE.Y IF.A
+NProgram KF.20.1.0 KF.20.1.13 JF.20.1.0 JF.20.1.14 col.F.local.1:IF.A col.F.local.2:KE.Y
+Addnet N100 KE.X KC.A LG.A
+NProgram LF.20.1.3 LF.20.1.7 KF.20.1.2 KF.20.1.11 KF.20.1.2 KF.20.1.17 KE.20.1.7 KE.20.1.16 KD.20.1.8 KD.20.1.17 LG.20.1.12 LG.20.1.17 col.G.local.3:LG.A row.K.local.3:KC.A col.F.local.4:KE.X
+Addnet N101 KF.Y KF.D LD.B
+NProgram LG.20.1.2 LG.20.1.16 LF.20.1.8 LF.20.1.15 LE.20.1.9 LE.20.1.16 row.L.local.4:LD.B col.G.local.3:KF.Y row.L.local.4:KF.D col.G.local.3:row.L.local.0
+Addnet N102 KF.X P29.O LG.D KE.C LG.B
+NProgram KF.X:KE.C LG.20.1.5 LG.20.1.13 LH.20.1.1 LH.20.1.19 col.G.local.2:LG.D row.L.local.1:LG.B row.L.local.1:KF.X row.K.long.2:PAD76.O col.H.local.2:row.K.long.2 col.G.local.8:row.L.local.1
+Addnet N104 LA.X KC.B
+NProgram LC.20.1.4 LC.20.1.10 MC.20.1.4 MC.20.1.15 col.C.local.5:KC.B row.M.local.5:LA.X
+Addnet N105 LD.Y JD.B
+NProgram LD.20.1.4 LD.20.1.9 KD.20.1.4 KD.20.1.10 LE.20.1.8 LE.20.1.15 col.D.local.5:JD.B row.L.local.4:LD.Y
+Addnet N106 LD.X P72.O KF.A LD.C
+NProgram BK.20.1.3 BK.20.1.7 KH.20.1.3 KH.20.1.10 LH.20.1.4 LH.20.1.10 BM.20.1.2 BM.20.1.17 KH.20.1.3 KH.20.1.17 ME.20.1.5 ME.20.1.19 KG.20.1.7 KG.20.1.17 MH.20.1.4 MH.20.1.19 MF.20.1.5 MF.20.1.19 BL.20.1.7 BL.20.1.17 MG.20.1.5 MG.20.1.19 MH.20.1.5 MH.20.1.19 MI.20.1.5 MI.20.1.19 MJ.20.1.6 MJ.20.1.19 AK.20.1.11 AK.20.1.16 row.M.local.1:LD.C row.K.local.3:KF.A row.M.local.1:LD.X col.M.local.3:PAD26.O col.J.long.3:row.A.local.4 col.J.long.3:row.M.local.2 col.G.local.8:row.M.local.1
+NProgram col.G.local.8:row.K.local.3
+Addnet N107 LG.X KE.E
+NProgram LG.20.1.6 LG.20.1.18 LF.20.1.6 LF.20.1.19 LH.20.1.14 LH.20.1.18 row.L.local.1:KE.E col.H.local.1:LG.X
+Addnet N108 LG.Y KF.C
+NProgram LH.20.1.8 LH.20.1.15 LG.20.1.9 LG.20.1.15 row.L.local.5:KF.C row.L.local.4:LG.Y
+Editblk AA
+Base F
+Config F:C:QY:A:D Y:QY X:QX DY:DI DX:DI RSTDIR:RD CLK:K:NOT ENCLK:EC
+Equate F = (~C*~QY*~A*~D)+(C*~QY*~A*~D)+(~C*QY*~A*~D)+(~C*QY*A*~D)+(~C*~QY*~A*D)+(C*~QY*~A*D)+(C*QY*~A*D)+(~C*QY*A*D)+(C*QY*A*D)
+Endblk
+Editblk AF
+Base FG
+Config G:B:A:C:D F:B:A:C:E Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~B*~A*~C*~D)+(B*~A*~C*~D)+(~B*A*~C*~D)+(B*A*~C*~D)+(B*~A*C*~D)+(~B*A*C*~D)+(B*A*C*~D)+(~B*~A*~C*D)+(B*A*~C*D)+(~B*~A*C*D)+(B*~A*C*D)+(~B*A*C*D)+(B*A*C*D)
+Equate F = (~B*~A*~C*~E)+(B*~A*~C*~E)+(~B*~A*~C*E)+(B*~A*~C*E)+(B*~A*C*E)+(~B*A*C*E)
+Endblk
+Editblk AJ
+Base FG
+Config G:A:C:B:E F:A:C:B:D Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~A*~C*~B*~E)+(~A*~C*B*~E)+(A*~C*~B*E)+(A*C*~B*E)+(A*C*B*E)
+Equate F = (A*~C*~B*~D)+(~A*~C*B*~D)+(~A*C*B*~D)+(A*C*B*~D)+(~A*~C*~B*D)+(~A*C*~B*D)+(A*~C*B*D)+(~A*C*B*D)
+Endblk
+Editblk AL
+Base FG
+Config F:B:C:D:A G:B:C:D:A X:F Y:G DX: DY: RSTDIR: CLK: ENCLK:
+Equate F = (B*C*~D*~A)+(B*C*D*~A)+(B*C*~D*A)+(B*~C*D*A)+(B*C*D*A)
+Equate G = (B*C*~D*~A)+(B*~C*~D*A)+(~B*C*~D*A)+(B*C*~D*A)+(~B*~C*D*A)
+Endblk
+Editblk BA
+Base FG
+Config G:B:A:C:E F:B:A:C:E Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (B*~A*~C*~E)+(~B*A*~C*~E)+(~B*A*C*~E)+(B*A*C*~E)+(~B*~A*~C*E)+(~B*A*~C*E)+(~B*A*C*E)
+Equate F = (~B*~A*~C*~E)+(~B*A*~C*~E)+(B*A*~C*~E)+(B*~A*C*~E)+(B*~A*~C*E)+(~B*~A*C*E)+(B*~A*C*E)+(~B*A*C*E)+(B*A*C*E)
+Endblk
+Editblk BI
+Base FG
+Config G:A:B:D:C F:A:B:D:C Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~A*~B*~D*~C)+(~A*~B*~D*C)+(A*~B*~D*C)+(~A*B*~D*C)+(A*B*~D*C)+(A*~B*D*C)+(A*B*D*C)
+Equate F = (A*~B*~D*~C)+(~A*B*~D*~C)+(A*B*~D*~C)+(~A*~B*D*~C)+(~A*B*D*~C)+(A*B*D*~C)+(~A*~B*~D*C)+(A*B*~D*C)+(~A*B*D*C)
+Endblk
+Editblk CA
+Base FG
+Config G:B:A:C:D F:B:A:C:D Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~B*A*~C*~D)+(B*A*~C*~D)+(~B*~A*C*~D)+(B*~A*C*~D)+(~B*A*C*~D)+(~B*~A*~C*D)
+Equate F = (~B*A*~C*~D)+(B*A*~C*~D)+(~B*A*~C*D)+(B*A*~C*D)+(~B*A*C*D)
+Endblk
+Editblk CB
+Base FGM
+Config F:B:A:C:D G:B:A:QX:D Y:M X:QX DY: DX:M RSTDIR:RD CLK:K:NOT ENCLK:
+Equate F = (~B*~A*~C*~D)+(~B*~A*C*~D)+(B*~A*C*~D)+(~B*A*C*~D)+(B*~A*~C*D)+(B*A*~C*D)+(~B*~A*C*D)+(~B*A*C*D)
+Equate G = (B*~A*~QX*~D)+(~B*A*~QX*~D)+(B*A*~QX*~D)+(B*A*QX*~D)+(~B*~A*~QX*D)+(B*A*~QX*D)+(~B*~A*QX*D)+(~B*A*QX*D)
+Endblk
+Editblk CI
+Base FG
+Config G:C:B:A:E F:C:B:A:D Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~C*~B*~A*~E)+(~C*~B*A*~E)+(C*~B*A*~E)+(~C*~B*~A*E)+(C*B*~A*E)+(~C*B*A*E)
+Equate F = (~C*~B*~A*~D)+(C*~B*~A*~D)+(~C*B*~A*~D)+(C*B*A*~D)+(C*~B*~A*D)+(C*B*~A*D)+(C*~B*A*D)+(~C*B*A*D)+(C*B*A*D)
+Endblk
+Editblk DB
+Base FG
+Config F:C:D:A:B G:C:D:A:B X:F Y:G DX: DY: RSTDIR: CLK: ENCLK:
+Equate F = (~C*~D*~A*~B)+(C*~D*~A*~B)+(~C*~D*A*~B)+(C*~D*A*~B)+(~C*D*A*~B)+(C*D*A*~B)+(~C*~D*~A*B)+(C*~D*~A*B)+(~C*D*~A*B)+(~C*~D*A*B)+(~C*D*A*B)
+Equate G = (~C*~D*~A*~B)+(C*~D*A*~B)+(~C*D*A*~B)+(C*~D*~A*B)+(~C*D*~A*B)+(C*~D*A*B)+(~C*D*A*B)+(C*D*A*B)
+Endblk
+Editblk DG
+Base F
+Config F:C:B:D:E:A Y:F X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate F = (~C*~B*~D*~E*~A)+(C*~B*~D*~E*~A)+(~C*B*~D*~E*~A)+(~C*B*D*~E*~A)+(C*~B*~D*E*~A)+(~C*~B*D*E*~A)+(~C*~B*~D*~E*A)+(C*~B*~D*~E*A)+(~C*B*~D*~E*A)+(C*~B*D*~E*A)+(~C*~B*D*E*A)+(C*~B*D*E*A)+(~C*B*D*E*A)+(C*B*D*E*A)
+Endblk
+Editblk DK
+Base F
+Config F:C:E:B:D:A X:QX Y:QY DX:F DY:DI RSTDIR: CLK:K:NOT ENCLK:
+Equate F = (~C*E*~B*~D*~A)+(~C*~E*B*~D*~A)+(C*~E*B*~D*~A)+(~C*E*B*~D*~A)+(~C*E*~B*D*~A)+(~C*~E*B*D*~A)+(C*E*B*D*~A)+(~C*~E*~B*~D*A)+(C*~E*~B*~D*A)+(~C*E*~B*~D*A)+(C*E*~B*~D*A)+(~C*~E*B*~D*A)+(C*~E*B*~D*A)+(~C*E*B*~D*A)+(C*E*B*~D*A)+(C*~E*~B*D*A)+(C*E*~B*D*A)+(~C*~E*B*D*A)+(C*~E*B*D*A)
+Endblk
+Editblk EB
+Base FGM
+Config F:C:QY:A:D G:C:B:A:D Y:QY X:M DY:M DX: RSTDIR: CLK:K ENCLK:
+Equate F = (~C*~QY*~A*~D)+(C*~QY*~A*~D)+(C*~QY*A*~D)+(~C*QY*A*~D)+(C*~QY*~A*D)+(~C*QY*~A*D)+(C*~QY*A*D)+(C*QY*A*D)
+Equate G = (~C*B*~A*~D)+(~C*~B*A*~D)+(C*~B*A*~D)+(~C*B*A*~D)+(C*B*A*~D)+(C*~B*~A*D)+(~C*B*~A*D)+(C*B*~A*D)+(C*~B*A*D)+(~C*B*A*D)
+Endblk
+Editblk EC
+Base FG
+Config G:A:C:B:E F:A:C:B:D Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~A*~C*~B*~E)+(A*~C*~B*~E)+(~A*C*~B*~E)+(A*~C*B*~E)+(A*C*~B*E)+(~A*~C*B*E)+(~A*C*B*E)+(A*C*B*E)
+Equate F = (~A*~C*~B*~D)+(~A*C*~B*~D)+(A*C*~B*~D)+(~A*~C*~B*D)+(~A*C*~B*D)
+Endblk
+Editblk EE
+Base FGM
+Config F:B:D:C:A G:B:D:C:A Y:M X:M DY: DX: RSTDIR: CLK: ENCLK:
+Equate F = (B*~D*~C*~A)+(B*~D*C*~A)+(B*D*C*~A)+(B*D*~C*A)+(B*~D*C*A)
+Equate G = (~B*~D*~C*~A)+(B*~D*~C*~A)+(B*D*~C*~A)+(B*D*C*~A)+(~B*~D*~C*A)+(B*~D*~C*A)+(~B*D*~C*A)+(~B*~D*C*A)+(B*D*C*A)
+Endblk
+Editblk EG
+Base FG
+Config G:A:C:B:E F:A:C:B:D Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~A*~C*~B*~E)+(A*~C*~B*~E)+(~A*C*~B*~E)+(A*C*~B*~E)+(~A*~C*B*~E)+(~A*C*B*~E)+(~A*~C*~B*E)+(~A*C*B*E)+(A*C*B*E)
+Equate F = (~A*C*~B*~D)+(A*~C*B*~D)+(~A*C*B*~D)+(~A*~C*~B*D)+(A*~C*~B*D)+(A*C*~B*D)+(A*~C*B*D)+(A*C*B*D)
+Endblk
+Editblk EI
+Base FG
+Config G:A:D:B:C F:A:D:B:C Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (A*~D*~B*~C)+(A*~D*B*~C)+(A*D*B*~C)+(~A*~D*~B*C)+(~A*D*~B*C)+(A*D*~B*C)
+Equate F = (A*~D*~B*~C)+(A*D*~B*~C)+(A*~D*B*~C)+(~A*D*B*~C)+(A*D*B*~C)+(~A*~D*B*C)
+Endblk
+Editblk FG
+Base FGM
+Config F:B:C:A:D G:B:C:A:D X:M Y:M DX: DY: RSTDIR: CLK: ENCLK:
+Equate F = (~B*~C*~A*~D)+(B*~C*~A*~D)+(~B*C*~A*~D)+(~B*~C*A*~D)+(B*~C*A*~D)+(~B*C*A*~D)+(B*C*A*~D)+(~B*~C*~A*D)+(~B*~C*A*D)+(B*~C*A*D)+(B*C*A*D)
+Equate G = (~B*~C*~A*~D)+(B*C*A*~D)+(~B*C*~A*D)+(~B*C*A*D)
+Endblk
+Editblk FH
+Base F
+Config F:D:E:A:C Y:F X:QX DY: DX:DI RSTDIR: CLK:K:NOT ENCLK:EC
+Equate F = (D*~E*~A*~C)+(~D*E*~A*~C)+(D*~E*A*~C)+(~D*E*A*~C)+(D*E*A*~C)+(D*~E*~A*C)+(~D*~E*A*C)+(D*~E*A*C)
+Endblk
+Editblk FJ
+Base F
+Config F:A:QX:D:E X:QX Y:QY DX:DI DY:DI RSTDIR: CLK:K ENCLK:
+Equate F = (~A*~QX*~D*~E)+(~A*QX*~D*~E)+(~A*~QX*~D*E)+(A*QX*D*E)
+Endblk
+Editblk GG
+Base FG
+Config G:C:B:A:E F:C:B:A:D Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~C*~B*~A*~E)+(C*B*~A*~E)+(~C*~B*A*~E)+(C*~B*A*~E)+(~C*~B*~A*E)+(~C*B*~A*E)+(C*B*~A*E)+(C*~B*A*E)+(~C*B*A*E)
+Equate F = (C*~B*~A*~D)+(~C*B*~A*~D)+(C*~B*~A*D)+(C*B*~A*D)+(~C*B*A*D)+(C*B*A*D)
+Endblk
+Editblk GJ
+Base FG
+Config G:C:B:A:D F:C:B:A:E Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~C*~B*~A*~D)+(C*~B*A*~D)+(C*B*A*~D)+(~C*~B*~A*D)+(C*~B*~A*D)+(~C*B*~A*D)+(~C*B*A*D)
+Equate F = (~C*B*~A*~E)+(~C*~B*A*~E)+(C*~B*A*~E)+(~C*B*A*~E)+(~C*~B*~A*E)+(C*B*~A*E)
+Endblk
+Editblk HA
+Base FG
+Config G:A:C:B:E F:A:C:B:D Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (A*~C*~B*~E)+(~A*C*~B*~E)+(A*~C*B*~E)+(A*C*B*~E)+(~A*~C*~B*E)+(A*~C*~B*E)+(~A*~C*B*E)+(A*~C*B*E)+(A*C*B*E)
+Equate F = (~A*C*~B*~D)+(~A*~C*B*D)
+Endblk
+Editblk HD
+Base FGM
+Config F:D:A:B:C G:D:A:QY:C X:M Y:QY DX: DY:DI RSTDIR:RD CLK:K:NOT ENCLK:EC
+Equate F = (~D*~A*~B*~C)+(~D*~A*B*~C)+(D*~A*B*~C)+(D*A*B*~C)+(~D*A*~B*C)+(~D*~A*B*C)
+Equate G = (~D*~A*~QY*~C)+(D*A*~QY*~C)+(D*~A*QY*~C)+(D*A*QY*~C)+(~D*~A*~QY*C)
+Endblk
+Editblk HF
+Base FGM
+Config F:D:QY:A:C G:D:B:A:C Y:QY X:M DY:DI DX: RSTDIR:RD CLK:K ENCLK:EC
+Equate F = (D*~QY*~A*~C)+(~D*QY*~A*~C)+(D*QY*~A*~C)+(D*~QY*A*~C)+(~D*QY*A*~C)+(D*QY*A*~C)+(D*~QY*~A*C)+(~D*QY*~A*C)+(~D*~QY*A*C)+(D*~QY*A*C)
+Equate G = (~D*~B*~A*~C)+(D*~B*~A*~C)+(~D*B*~A*~C)+(~D*~B*A*~C)+(D*~B*A*~C)+(D*B*A*~C)+(~D*B*~A*C)+(D*~B*A*C)+(D*B*A*C)
+Endblk
+Editblk HL
+Base F
+Config F:E:QX:A:C X:QX Y:QY DX:F DY:DI RSTDIR:RD CLK:K:NOT ENCLK:EC
+Equate F = (E*~QX*~A*~C)+(~E*~QX*A*~C)+(E*~QX*A*~C)+(~E*QX*A*~C)+(~E*~QX*~A*C)+(~E*QX*A*C)+(E*QX*A*C)
+Endblk
+Editblk IA
+Base FG
+Config G:C:A:B:E F:C:A:B:D Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (C*~A*~B*~E)+(~C*A*~B*~E)+(~C*~A*B*~E)+(C*~A*B*~E)+(C*A*B*~E)+(C*~A*~B*E)+(C*A*~B*E)+(~C*~A*B*E)+(C*~A*B*E)+(C*A*B*E)
+Equate F = (C*~A*~B*~D)+(C*A*~B*~D)+(~C*~A*B*~D)+(C*~A*B*~D)+(~C*A*B*~D)+(C*~A*~B*D)+(~C*A*~B*D)+(C*A*B*D)
+Endblk
+Editblk IF
+Base F
+Config F:D:B:E:A X:F Y:QY DX: DY:DI RSTDIR: CLK:K ENCLK:
+Equate F = (D*~B*~E*~A)+(~D*~B*E*~A)+(D*~B*E*~A)+(~D*B*E*~A)+(~D*~B*~E*A)+(D*~B*~E*A)+(D*~B*E*A)
+Endblk
+Editblk IG
+Base FGM
+Config F:D:B:C:A G:D:B:C:A Y:M X:M DY: DX: RSTDIR: CLK: ENCLK:
+Equate F = (D*~B*~C*~A)+(~D*~B*C*~A)+(D*B*C*~A)+(D*~B*~C*A)+(D*B*~C*A)+(D*~B*C*A)+(~D*B*C*A)
+Equate G = (~D*B*~C*~A)+(D*B*~C*~A)+(D*~B*C*~A)+(~D*B*C*~A)+(~D*~B*~C*A)+(D*~B*~C*A)+(D*B*~C*A)+(D*~B*C*A)+(D*B*C*A)
+Endblk
+Editblk IH
+Base FG
+Config G:C:A:B:D F:C:A:B:E Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~C*~A*~B*~D)+(C*~A*~B*~D)+(C*~A*B*~D)+(~C*A*B*~D)+(C*A*B*~D)+(~C*~A*~B*D)+(~C*A*~B*D)+(C*A*~B*D)+(~C*~A*B*D)+(~C*A*B*D)
+Equate F = (~C*~A*~B*~E)+(C*~A*~B*~E)+(~C*A*~B*~E)+(C*A*B*~E)+(~C*A*~B*E)+(~C*~A*B*E)+(C*~A*B*E)+(~C*A*B*E)
+Endblk
+Editblk IJ
+Base FGM
+Config F:B:D:A:C G:B:D:A:C Y:M X:M DY: DX: RSTDIR: CLK: ENCLK:
+Equate F = (B*~D*~A*~C)+(B*D*~A*~C)+(B*D*A*~C)+(B*~D*A*C)+(B*D*A*C)
+Equate G = (~B*~D*~A*~C)+(B*~D*~A*~C)+(B*D*~A*~C)+(B*D*A*~C)+(~B*~D*~A*C)+(~B*~D*A*C)+(~B*D*A*C)
+Endblk
+Editblk JA
+Base FG
+Config G:A:D:C:B F:A:D:C:B Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~A*~D*~C*~B)+(~A*D*~C*~B)+(A*D*~C*~B)+(~A*~D*~C*B)+(~A*~D*C*B)
+Equate F = (A*~D*~C*~B)+(A*D*~C*~B)+(~A*~D*C*~B)+(~A*D*C*~B)+(A*D*C*~B)+(A*~D*~C*B)+(A*D*~C*B)+(A*~D*C*B)+(~A*D*C*B)+(A*D*C*B)
+Endblk
+Editblk JD
+Base FG
+Config G:B:C:A:D F:B:C:A:E Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~B*~C*~A*~D)+(B*~C*~A*~D)+(B*C*~A*~D)+(B*C*A*~D)+(~B*C*~A*D)+(B*~C*A*D)
+Equate F = (B*~C*~A*~E)+(~B*C*~A*~E)+(~B*~C*~A*E)+(~B*~C*A*E)
+Endblk
+Editblk KA
+Base FGM
+Config F:B:A:D:C G:B:A:D:C X:M Y:M DX: DY: RSTDIR: CLK: ENCLK:
+Equate F = (B*~A*~D*~C)+(B*~A*D*~C)+(~B*A*D*~C)+(B*A*D*~C)+(~B*A*~D*C)+(B*~A*D*C)+(~B*A*D*C)
+Equate G = (~B*~A*~D*~C)+(B*~A*~D*~C)+(~B*A*~D*~C)+(B*A*~D*~C)+(~B*~A*D*~C)+(~B*~A*~D*C)+(B*A*~D*C)+(~B*~A*D*C)+(B*~A*D*C)+(B*A*D*C)
+Endblk
+Editblk KC
+Base FG
+Config F:B:C:A:D G:B:C:A:D X:F Y:G DX: DY: RSTDIR: CLK: ENCLK:
+Equate F = (~B*~C*~A*~D)+(B*~C*~A*~D)+(~B*C*~A*~D)+(B*C*A*~D)+(B*~C*~A*D)+(~B*C*~A*D)+(B*~C*A*D)+(~B*C*A*D)
+Equate G = (B*~C*~A*~D)+(~B*C*~A*~D)+(B*~C*A*~D)+(~B*C*A*~D)+(B*C*A*~D)+(~B*C*~A*D)+(B*C*~A*D)+(B*~C*A*D)+(~B*C*A*D)+(B*C*A*D)
+Endblk
+Editblk KE
+Base FG
+Config G:A:E:C:B F:A:E:C:B Y:G X:F DY: DX: RSTDIR: CLK: ENCLK:
+Equate G = (~A*~E*~C*~B)+(~A*E*~C*~B)+(A*E*~C*~B)+(A*~E*C*~B)+(A*E*C*~B)+(A*~E*~C*B)+(~A*~E*C*B)+(~A*E*C*B)
+Equate F = (A*~E*~C*~B)+(A*~E*C*~B)+(~A*E*C*~B)+(A*E*C*~B)+(~A*E*~C*B)+(A*E*C*B)
+Endblk
+Editblk KF
+Base F
+Config F:C:B:A:D:E Y:QY X:QX DY:DI DX:F RSTDIR: CLK:K:NOT ENCLK:
+Equate F = (~C*~B*~A*~D*~E)+(~C*B*~A*~D*~E)+(~C*~B*A*~D*~E)+(~C*B*A*~D*~E)+(C*B*A*~D*~E)+(~C*~B*~A*D*~E)+(~C*B*~A*D*~E)+(C*B*~A*D*~E)+(~C*~B*A*D*~E)+(~C*B*A*D*~E)+(C*B*A*D*~E)+(C*~B*~A*~D*E)+(~C*B*~A*~D*E)+(C*~B*A*~D*E)+(~C*B*A*~D*E)+(C*B*A*~D*E)+(~C*~B*~A*D*E)+(~C*B*~A*D*E)+(C*B*~A*D*E)+(~C*~B*A*D*E)+(C*~B*A*D*E)+(C*B*A*D*E)
+Endblk
+Editblk LA
+Base F
+Config F:C:D:E:A Y:F X:QX DY: DX:DI RSTDIR: CLK:K ENCLK:
+Equate F = (~C*~D*~E*~A)+(~C*D*~E*~A)+(~C*D*E*~A)+(~C*~D*~E*A)+(C*~D*~E*A)+(~C*D*~E*A)+(~C*~D*E*A)+(C*~D*E*A)+(C*D*E*A)
+Endblk
+Editblk LD
+Base F
+Config F:D:E:C:A:B Y:F X:QX DY: DX:F RSTDIR: CLK:K:NOT ENCLK:EC
+Equate F = (~D*~E*~C*~A*~B)+(D*E*~C*~A*~B)+(~D*~E*~C*A*~B)+(D*E*~C*A*~B)+(~D*E*C*A*~B)+(D*E*C*A*~B)+(~D*~E*~C*~A*B)+(~D*E*~C*~A*B)+(~D*~E*C*~A*B)+(D*~E*C*~A*B)+(~D*E*C*~A*B)+(~D*~E*C*A*B)+(D*~E*C*A*B)
+Endblk
+Editblk LG
+Base F
+Config F:C:A:E:B:D X:QX Y:QY DX:DI DY:DI RSTDIR: CLK:K:NOT ENCLK:
+Equate F = (C*~A*~E*~B*~D)+(C*~A*E*~B*~D)+(~C*A*E*~B*~D)+(C*A*E*~B*~D)+(~C*~A*~E*B*~D)+(C*~A*E*B*~D)+(C*A*E*B*~D)+(~C*~A*~E*B*D)+(~C*~A*E*B*D)+(C*A*E*B*D)
+Endblk
+Editblk P5
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P7
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P9
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P16
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P19
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P21
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P24
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P27
+Base IO
+Config IN: OUT:O:NOT:FAST TRI:
+Endblk
+Editblk P28
+Base IO
+Config IN:I OUT:O:NOT:FAST TRI:T
+Endblk
+Editblk P29
+Base IO
+Config IN:I OUT:O TRI:T:NOT
+Endblk
+Editblk P30
+Base IO
+Config IN:I OUT:O:FAST TRI:T
+Endblk
+Editblk P34
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P37
+Base IO
+Config IN:I OUT:O:NOT:FAST TRI:T
+Endblk
+Editblk P39
+Base IO
+Config IN:I OUT:O:NOT:FAST TRI:T:NOT
+Endblk
+Editblk P40
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P45
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P46
+Base IO
+Config IN: OUT:O:NOT:FAST TRI:
+Endblk
+Editblk P48
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P50
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P51
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P58
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P61
+Base IO
+Config IN: OUT:O:NOT TRI:
+Endblk
+Editblk P67
+Base IO
+Config IN: OUT:O:NOT:FAST TRI:
+Endblk
+Editblk P70
+Base IO
+Config IN: OUT:O:NOT:FAST TRI:
+Endblk
+Editblk P72
+Base IO
+Config IN:I OUT:O:NOT:FAST TRI:T:NOT
+Endblk
+Editblk P76
+Base IO
+Config IN:I OUT:O:FAST TRI:T:NOT
+Endblk
+Editblk P78
+Base IO
+Config IN: OUT:O:NOT:FAST TRI:
+Endblk
+Editblk P79
+Base IO
+Config IN: OUT:O:FAST TRI:
+Endblk
+Editblk P83
+Base IO
+Config IN: OUT:O:NOT:FAST TRI:
+Endblk
+Editblk P84
+Base IO
+Config IN:I OUT:O:FAST TRI:T
+Endblk

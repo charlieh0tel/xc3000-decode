@@ -38,7 +38,13 @@ there.
 
 `cargo test` needs no XACT.  `tests/designs/` has designs written for
 this, as XACT routed them, and the bitstreams it made of them;
-`derive/build_designs.py` builds those.
+`derive/build_designs.py` builds those that are drawn at random; the rest
+are from the smartclock project, whose XACT tools they were written for.
+Xilinx's own designs, from the CD's `XAPP` directory, can be checked too,
+and stay in `target/`:
+
+    XAPP_TREE=/path/to/XAPP derive/build_xapp.py
+    ROUTED_DESIGNS=target/derive/xapp cargo test --test routed -- --ignored
 
 ## License
 

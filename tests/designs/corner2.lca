@@ -1,0 +1,38 @@
+;: corner2.lca (3042PC84-70), hand-written and hand-routed: NB turns the
+;: die's bottom-right corner the other way from corner.lca's NA, from
+;: the bottom edge's Longline to the right edge's, and reaches P53's
+;: output clock by row.M.long.2
+Version 2
+Design 3042PC84 9 0
+Speed -70
+Editblk LK
+Base FG
+Config X:F Y: F:D G: DX: DY: ENCLK: RSTDIR: CLK:
+Equate F = ~D
+Endblk
+Editblk LL
+Base FG
+Config X:F Y:G F:D G:D DX: DY: ENCLK: RSTDIR: CLK:
+Equate F = D
+Equate G = ~D
+Endblk
+Editblk P50
+Base IO
+Config IN:I OUT: TRI:
+Endblk
+Editblk P56
+Base IO
+Config IN: OUT:O TRI:T
+Endblk
+Editblk P53
+Base IO
+Config IN: OUT:OQ TRI:
+Endblk
+Addnet NA P50.I LK.D
+NProgram NA PAD52.I:LK.D
+Addnet NB LK.X LL.D P56.T P53.OK
+NProgram NB col.L.local.4:LK.X col.L.local.4:row.M.long.1 row.M.long.1:LL.D col.M.long.1:row.M.long.1 col.M.long.1:PAD48.T col.M.long.1:row.M.long.2 col.M.local.10:row.M.long.2 col.M.local.10:row.M.local.6 row.M.local.6:PAD49.OK
+Addnet NC LL.X P56.O
+NProgram NC LL.X:PAD48.O
+Addnet ND LL.Y P53.O
+NProgram ND LL.Y:PAD49.O

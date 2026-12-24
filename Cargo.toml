@@ -1,0 +1,28 @@
+[package]
+name = "xc3000-decode"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.1"
+license = "GPL-3.0-only"
+description = "Decodes the configuration bitstreams of Xilinx XC3000-family FPGAs"
+publish = false
+
+[lints.rust]
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+unsafe_code = "deny"
+
+[lints.clippy]
+doc_markdown = "warn"
+enum_glob_use = "deny"
+todo = "warn"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.24"
+
+# The tests decode thousands of bitstreams.
+[profile.dev]
+opt-level = 2
