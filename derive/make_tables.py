@@ -223,19 +223,21 @@ def main():
     lines += sorted(records, key=natural)
     lines += [f"state {block} {latch} {show(int(bit))}" for bit, (block, latch) in
               sorted(account["state"].items(), key=lambda item: int(item[0]))]
-    for kind, bits in (("zero", account["blank"]), ("unused", account["unused"])):
+    # MakeBits's mask leaves out four bits of the part's options.
+    owned = set().union(*table.records.values())
+    unused = [bit for bit in account["unused"] if bit not in owned]
+    for kind, bits in (("zero", account["blank"]), ("unused", unused)):
         lines += [f"{kind} {' '.join(map(show, bits[i:i + BITS_PER_LINE]))}" for i in range(0, len(bits), BITS_PER_LINE)]
     path = xact.TABLES / f"{part.lower()}.txt"
     path.write_text("\n".join(lines) + "\n")
 
-    owned = set().union(*table.records.values())
-    configuring = set(range(xact.FRAMES * xact.FRAME_BITS)) - set(account["unused"]) \
-        - {int(bit) for bit in account["state"]} \
-        - {bit for bit in range(xact.FRAMES * xact.FRAME_BITS)
-           if bit % xact.FRAME_BITS == 0 or bit % xact.FRAME_BITS >= xact.FRAME_BITS - 3}
-    print(f"{part}: {len(table.records)} records; {len(owned)} bits owned, {len(owned - configuring)} of them "
-          f"not configuring by MakeBits's mask, {len(configuring - owned)} configuring bits with no owner")
-    print("no owner:", " ".join(map(show, sorted(configuring - owned)[:60])))
+    framing = {bit for bit in range(xact.FRAMES * xact.FRAME_BITS)
+               if bit % xact.FRAME_BITS == 0 or bit % xact.FRAME_BITS >= xact.FRAME_BITS - xact.STOP_BITS}
+    unknown = set(range(xact.FRAMES * xact.FRAME_BITS)) - owned - framing - set(unused) \
+        - {int(bit) for bit in account["state"]}
+    print(f"{part}: {len(table.records)} records own {len(owned)} bits; {len(framing)} framing, "
+          f"{len(account['state'])} readback, {len(unused)} unused, {len(unknown)} unknown:")
+    print(" ".join(map(show, sorted(unknown))))
 
 
 if __name__ == "__main__":

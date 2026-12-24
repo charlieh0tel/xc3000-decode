@@ -75,12 +75,11 @@ class Lines:
                 elif LOAD.match(pin):
                     self.loads[node].append(pip)
 
-        for tile, pairs in listing["switches"].items():
-            for a, b in pairs:
-                pip = f"{tile}.20.1.{a}-{b}"
-                first, second = self.die.nodes(pip)
-                self.next[first].append((second, pip))
-                self.next[second].append((first, pip))
+        self.switches = [f"{tile}.20.1.{a}-{b}" for tile, pairs in listing["switches"].items() for a, b in pairs]
+        for pip in self.switches:
+            first, second = self.die.nodes(pip)
+            self.next[first].append((second, pip))
+            self.next[second].append((first, pip))
 
     def touched(self, net):
         """The lines and pins a net is on, whichever segments they are."""

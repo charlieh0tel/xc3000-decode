@@ -24,8 +24,7 @@ import xact  # noqa: E402
 # "Bit offset frame frame-offset Block=B Latch=L": frames count from 1,
 # and their offsets down from the first stop bit.
 STATE = re.compile(r"^Bit\s+\d+\s+(\d+)\s+(\d+)\s+Block=(\S+)\s+Latch=(\S+)", re.MULTILINE)
-STOP_BITS = 3
-FIRST_STOP_BIT = xact.FRAME_BITS - STOP_BITS
+FIRST_STOP_BIT = xact.FRAME_BITS - xact.STOP_BITS
 
 
 def main():
