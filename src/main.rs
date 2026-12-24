@@ -36,6 +36,7 @@ enum PartName {
 enum PackageName {
     Pc84,
     Pq100,
+    Pg132,
 }
 
 const NOT_DECODED: u8 = 1;
@@ -59,6 +60,7 @@ fn run(arguments: &Arguments) -> Result<bool, String> {
     let package = match arguments.package {
         PackageName::Pc84 => Package::Pc84,
         PackageName::Pq100 => Package::Pq100,
+        PackageName::Pg132 => Package::Pg132,
     };
     let design = match arguments.part {
         Some(PartName::Xc3042) => Design::decode(&bytes, Part::Xc3042, package),

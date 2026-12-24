@@ -3,8 +3,8 @@
 Decodes the configuration bitstreams of Xilinx's XC3000 family of FPGAs
 to a design: logic blocks and their functions, I/O blocks, clock
 buffers, 3-state buffers, pull-ups, options, and the nets that join
-them.  It knows the XC3042 and the XC3042A, in the PC84 and PQ100
-packages.
+them.  It knows the XC3042 and the XC3042A, in the PC84, PQ100 and
+PG132 packages.
 
     cargo run --release -- design.bit > design.json
     cargo run --release -- --part xc3042a --package pq100 design.bit

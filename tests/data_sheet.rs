@@ -1,6 +1,6 @@
 //! The packages' pins, which XACT gave, against the data sheet's pinouts
-//! ("XC3000 Series Field Programmable Gate Arrays", Version 3.1, 7-67 and
-//! 7-69).
+//! ("XC3000 Series Field Programmable Gate Arrays", Version 3.1, 7-67,
+//! 7-69 and 7-70).
 
 use std::collections::BTreeSet;
 
@@ -13,6 +13,19 @@ const PADS: usize = 96;
 const PC84_FIXED: [usize; 10] = [1, 12, 22, 31, 32, 43, 54, 55, 64, 74];
 const PQ100_FIXED: [usize; 18] = [
     2, 3, 4, 16, 27, 28, 29, 41, 52, 53, 54, 55, 66, 77, 78, 79, 80, 91,
+];
+/// The PG132's I/O pins in the table's order, which is the die's: from
+/// `TCLKIN`'s, `PAD96`, down to `PAD1`.
+#[rustfmt::skip]
+const PG132_IO: [&str; PADS] = [
+    "C3", "B2", "B3", "B4", "C5", "A4", "B5", "C6", "A5", "B6", "A6", "B7",
+    "A7", "B8", "A8", "A9", "B9", "C9", "A10", "B10", "C10", "B11", "B12", "C12",
+    "C13", "B14", "C14", "E12", "D13", "D14", "F12", "E14", "F13", "F14", "G13", "G14",
+    "H14", "H13", "J14", "J13", "K14", "J12", "K13", "L13", "K12", "M14", "N14", "M13",
+    "M12", "P13", "N12", "P12", "N11", "M10", "N10", "P10", "M9", "N9", "N8", "P7",
+    "N7", "P6", "M6", "N5", "P4", "P3", "M5", "N4", "P2", "N3", "N2", "M3",
+    "M2", "N1", "M1", "K3", "L2", "L1", "K2", "J3", "K1", "J2", "H1", "H2",
+    "G2", "G1", "F2", "E1", "F3", "E2", "D1", "D2", "E3", "C1", "B1", "C2",
 ];
 /// Pins with a function of their own, in each package: M2, HDC, LDC,
 /// INIT, XTL2, D7, XTL1, D6 to D0, CS0, CS1, RDY/BUSY, DOUT, A0 to A15
@@ -78,6 +91,20 @@ fn every_io_pin_is_a_pad() {
             let wanted: BTreeSet<usize> = (1..=count).filter(|pin| !fixed.contains(pin)).collect();
             assert_eq!(found, wanted, "{part} {package}");
         }
+    }
+}
+
+#[test]
+fn every_pad_of_the_pin_grid_is_where_the_data_sheet_has_it() {
+    for part in [Part::Xc3042, Part::Xc3042A] {
+        let design = Design::decode(EMPTY, part, Package::Pg132).expect("the blank bitstream");
+        let found: Vec<&str> = design
+            .pad_pins
+            .iter()
+            .rev()
+            .map(|(_, pin)| pin.as_str())
+            .collect();
+        assert_eq!(found, PG132_IO, "{part}");
     }
 }
 

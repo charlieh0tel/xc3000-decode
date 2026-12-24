@@ -13,7 +13,7 @@ it is, "-" for none:
 
 and those that are not of the bitstream's choices:
 
-    pad PAD PC84 PQ100        a pad's package pins, "-" if not bonded
+    pad PAD PC84 PQ100 PG132  a pad's package pins, "-" if not bonded
     dedicated BUFFER PAD      the pad of a clock buffer's own input
     zero BIT ...              bits that are zero in the blank bitstream
     state BLOCK LATCH BIT     a readback bit
@@ -34,7 +34,7 @@ import xact  # noqa: E402
 
 PADS = 96
 BITS_PER_LINE = 12
-PACKAGES = ("PC84", "PQ100")
+PACKAGES = ("PC84", "PQ100", "PG132")
 # What drives a line, and what a line or another block drives.
 OUTPUT = re.compile(r"^([A-L][A-L]\.[XY]|PAD\d+\.[IQ]|TBUF\..*\.O|PU\..*\.O|[GA]CLK\.O|OSC\.O|[TB]CLKIN\.I)$")
 # TCLKIN's and BCLKIN's pins in the PC84 (data sheet, 7-67).

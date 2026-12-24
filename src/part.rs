@@ -71,6 +71,8 @@ pub enum Package {
     Pc84,
     /// The 100-pin PQFP (7-69).
     Pq100,
+    /// The 132-pin PGA (7-70), which bonds every pad.
+    Pg132,
 }
 
 impl Package {
@@ -79,6 +81,7 @@ impl Package {
         match self {
             Self::Pc84 => 0,
             Self::Pq100 => 1,
+            Self::Pg132 => 2,
         }
     }
 }
@@ -88,6 +91,7 @@ impl fmt::Display for Package {
         formatter.write_str(match self {
             Self::Pc84 => "PC84",
             Self::Pq100 => "PQ100",
+            Self::Pg132 => "PG132",
         })
     }
 }
