@@ -227,7 +227,8 @@ def main():
     owned = set().union(*table.records.values())
     unused = [bit for bit in account["unused"] if bit not in owned]
     for kind, bits in (("zero", account["blank"]), ("unused", unused)):
-        lines += [f"{kind} {' '.join(map(show, bits[i:i + BITS_PER_LINE]))}" for i in range(0, len(bits), BITS_PER_LINE)]
+        lines += [" ".join([kind, *map(show, bits[start:start + BITS_PER_LINE])])
+                  for start in range(0, len(bits), BITS_PER_LINE)]
     path = xact.TABLES / f"{part.lower()}.txt"
     path.write_text("\n".join(lines) + "\n")
 

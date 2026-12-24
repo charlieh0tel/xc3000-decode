@@ -201,7 +201,8 @@ class Solver:
         built = 0
         for index, (bitstream, output) in enumerate(results[1:], 1):
             for pips in multiplexers(output):
-                names = sorted({self.canonical(pip) for pip in pips})
+                # The multiplexer's connections between lines are not here.
+                names = sorted({self.canonical(pip) for pip in pips} & set(self.features))
                 if len(names) > 1:
                     self.groups.join(names)
             if bitstream is None:

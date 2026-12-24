@@ -85,15 +85,17 @@ class Lines:
         """The lines and pins a net is on, whichever segments they are."""
         return {node.split("/")[0] for pip in net for node in self.die.nodes(pip)}
 
-    def path(self, node, avoid):
-        """Connections from a block's output to NODE, never by AVOID."""
+    def path(self, node, avoid, pins=None):
+        """Connections from a block's output to NODE, never by the nodes
+        AVOID; or from any of PINS, {node: connections to pins}."""
+        pins = self.sources if pins is None else pins
         paths = [(node, [])]
-        seen = {node, avoid}
+        seen = {node, *avoid}
         for _ in range(MAX_PATH):
-            found = [(at, steps) for at, steps in paths if self.sources.get(at)]
+            found = [(at, steps) for at, steps in paths if pins.get(at)]
             if found:
                 at, steps = self.random.choice(found)
-                return [self.random.choice(self.sources[at]), *reversed(steps)]
+                return [self.random.choice(pins[at]), *reversed(steps)]
             grown = []
             for at, steps in paths:
                 for other, pip in self.next[at]:
@@ -105,7 +107,7 @@ class Lines:
 
     def test(self, pip, source, far):
         """One net: a source to one node, the connection, a load past it."""
-        path = self.path(source, far)
+        path = self.path(source, {far})
         if path is None:
             return None
         used = self.touched([*path, pip])

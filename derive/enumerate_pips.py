@@ -93,11 +93,28 @@ def candidates():
     yield from itertools.combinations(special[:8], 2)
 
 
-def offer(part, names):
+def between_blocks():
+    """Pins of blocks of different kinds, as the XC3042A joins some."""
+    buffers = {f"{row}{column}": [f"TBUF.{row}{column}.{number}.{pin}" for number in (1, 2) for pin in "ITO"]
+               for row in LETTERS for column in LETTERS}
+    clocks = ["GCLK.I", "GCLK.O", "ACLK.I", "ACLK.O", "TCLKIN.I", "BCLKIN.I", "OSC.O"]
+    blocks = {row + column: [f"{row}{column}.{pin}" for pin in CLB_PINS] for row in BLOCKS for column in BLOCKS}
+    for (row, column), pins in blocks.items():
+        for row2, column2 in itertools.product(near(row), near(column)):
+            yield from itertools.product(pins, buffers[row2 + column2])
+        yield from itertools.product(pins, clocks)
+    pads = [f"PAD{number}.{pin}" for number in range(1, PADS) for pin in IOB_PINS]
+    for tile, pins in buffers.items():
+        if set(tile) & set("AM"):
+            yield from itertools.product(pads, pins)
+        yield from itertools.product(pins, clocks)
+
+
+def offer(part, name, names):
     batches = [names[i:i + CANDIDATES_PER_DESIGN] for i in range(0, len(names), CANDIDATES_PER_DESIGN)]
     designs = [xact.lca(part, ["Addnet N AA.X", *xact.records("NProgram", "N", batch)]) for batch in batches]
     kept = []
-    for batch, (_, output) in zip(batches, xact.makebits(f"enumerate-{part}", designs, per_session=10)):
+    for batch, (_, output) in zip(batches, xact.makebits(f"{name}-{part}", designs, per_session=10)):
         refused = xact.refused(output)
         if not refused:
             raise SystemExit("a batch with no refusal: MakeBits did not read it")
@@ -161,9 +178,12 @@ def switches(part):
 
 def main():
     part = sys.argv[1]
-    names = [f"{first}:{second}" for first, second in candidates()]
-    print(f"{part}: {len(names)} candidates")
-    pips = offer(part, names)
+    pips = []
+    for name, pairs in (("enumerate", candidates()), ("between", between_blocks())):
+        names = [f"{first}:{second}" for first, second in pairs]
+        found = offer(part, name, names)
+        print(f"{part} {name}: {len(names)} candidates, {len(found)} taken", flush=True)
+        pips += found
     aliases = box_pins(part, pips)
     boxes = switches(part)
     pips = [pip for pip in pips if pip not in aliases and len(set(pip.split(":"))) == 2]

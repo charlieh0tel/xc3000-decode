@@ -9,11 +9,12 @@ net say whether die.py is right:
 
 - "within": a source on a segment and a load at each other place on it,
   all of which must be routed;
-- "across": a source on a segment and loads on the next one of its line,
-  none of which may be;
-- "switch": a source and a load on the segments each switch-matrix pair
-  joins, with the pair programmed, which must be routed.
+- "across": a source that reaches a segment and a load that the next
+  segment of its line reaches, which must not be;
+- "switch": a source and a load either side of each switch-matrix pair,
+  with the pair programmed, which must be routed.
 
+A segment with no source or load of its own is reached by way of others.
 Exits with 1 on any that is not so.  Writes PART.segments.json: the
 count of each kind.
 """
@@ -29,8 +30,8 @@ import xact  # noqa: E402
 from solve_lines import Lines, nets_of, pin_of  # noqa: E402
 
 DESIGNS_PER_SESSION = 20
-# The loads offered past a cut.
-LOADS_ACROSS = 3
+# How often another way from a source and to a load is tried for.
+ATTEMPTS = 20
 
 
 def main():
@@ -39,36 +40,34 @@ def main():
     segments = {node for node in [*lines.sources, *lines.loads] if dies.is_line(node.split("/")[0])}
     tests, lacking = [], collections.Counter()
 
-    def test(kind, sources, loads, between=()):
-        """Adds the net of the first source and load on different pins."""
-        for source in sources:
-            free = {pin_of(load): load for load in loads if pin_of(load) != pin_of(source)}
-            if free:
-                tests.append((kind, None, [source, *between, *free.values()]))
-                return
+    def nodes(net):
+        return {node for pip in net for node in lines.die.nodes(pip)}
+
+    def test(kind, first, second, between=()):
+        """Adds the net of a source that reaches FIRST and a load that
+        SECOND reaches."""
+        for near, far in ((first, second), (second, first)):
+            for _ in range(ATTEMPTS):
+                source = lines.path(near, {far})
+                load = lines.path(far, {near, *(nodes(source) if source else ())}, lines.loads)
+                # The two halves meet only at the test's own connection.
+                if source and load and not nodes(source) & nodes(load):
+                    tests.append((kind, None, [*source, *between, *reversed(load)]))
+                    return
         lacking[kind] += 1
 
     for node in sorted(segments):
-        if lines.loads.get(node):
-            test("within", lines.sources.get(node, ()), lines.loads[node])
+        sources, loads = lines.sources.get(node), lines.loads.get(node)
+        if sources and loads:
+            free = {pin_of(load): load for load in loads if pin_of(load) != pin_of(sources[0])}
+            if free:
+                tests.append(("within", None, [sources[0], *free.values()]))
         line, _, index = node.partition("/")
-        if index:
-            other = f"{line}/{int(index) + 1}"
-            if other in segments:
-                for near, far in ((node, other), (other, node)):
-                    if lines.sources.get(near) and lines.loads.get(far):
-                        test("across", lines.sources[near], lines.loads[far][:LOADS_ACROSS])
-                        break
-                else:
-                    lacking["across"] += 1
+        other = f"{line}/{int(index) + 1}" if index else None
+        if other in segments:
+            test("across", node, other)
     for pip in lines.switches:
-        first, second = lines.die.nodes(pip)
-        for near, far in ((first, second), (second, first)):
-            if lines.sources.get(near) and lines.loads.get(far):
-                test("switch", lines.sources[near], lines.loads[far][:1], [pip])
-                break
-        else:
-            lacking["switch"] += 1
+        test("switch", *lines.die.nodes(pip), [pip])
 
     designs = lines.pack(tests)
     timed = xact.xdelay(f"segments-{part}", list(map(lines.text, designs)), per_session=DESIGNS_PER_SESSION)
@@ -77,8 +76,9 @@ def main():
         _, delays = nets_of(text, len(design))
         for (kind, _, net), loads in zip(design, delays):
             counts[kind] += 1
-            wanted = kind != "across"
-            if not loads or any((delay >= 0) != wanted for delay in loads.values()):
+            # XDelay gives no delays at all for a net with nothing routed.
+            routed = bool(loads) and all(delay >= 0 for delay in loads.values())
+            if routed != (kind != "across"):
                 wrong += 1
                 print(f"{kind}: {net}: {loads}")
     print(f"{part}: {dict(counts)} nets, {wrong} not as die.py says; no net to be had for {dict(lacking)}")

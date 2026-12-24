@@ -44,9 +44,28 @@ program and seeing which bits differ.  Three things make that fast:
 | `solve_lines.py` | the bits of each connection between two lines, either way | nets of one source |
 | `solve_blocks.py` | the bits of the logic blocks, I/O blocks and options | random block configurations |
 | `check_segments.py` | that the lines' segments are what `die.py` says | XDelay: routed or not |
+| `account.py` | the readback bits, and those that configure nothing | MakeBits's `-l` and `-m` files |
+| `pins.py` | each pad's package pin | designs that name blocks by pad and by pin |
 | `make_tables.py` | the tables | all of the above |
 
-`target/derive/` has every design and what XACT made of it.
+`die.py` and `grouptest.py` are what the solvers share: where each line
+is cut, and which feature a bit belongs to.  `target/derive/` has every
+design and what XACT made of it.  A session costs about two seconds to
+start and a design about one more, so a part takes under an hour.
+
+What the derivation leans on, all found by trying it:
+
+- MakeBits drops a connection its net does not reach, and one to a pin
+  that is not on the net, so the design it writes back (`-w`), not the
+  one given, says what a bitstream programs.
+- Some connections' bits depend on the way the signal goes.  A net with
+  two sources has no one way, so connections between lines are solved on
+  nets of one source.
+- MakeBits refuses two connections to one multiplexer, and names them.
+- An I/O block's T, IK and OK depend on the block's configuration, so
+  they are solved with it.
+- A function's table must depend on every input, or XACT drops the input
+  and its multiplexer's bits with it.
 
 ## The lines
 
@@ -59,6 +78,10 @@ is the one thing not read directly from XACT, so `check_segments.py`
 holds it to XDelay: a load anywhere on a segment is routed from a source
 on it, and a load on the next segment is not.
 
+The eight die-edge clock lines each have a multiplexer at a corner of the
+die.  Its inputs' names are of places, not lines, so `die.py` lists which
+line each feeds, as XDelay routed them.
+
 ## The crate
 
 One package: a library that does no I/O, and a command, `xc3000-decode`,
@@ -68,10 +91,10 @@ that reads a `.bit` and writes JSON.
   count, every frame's start and stop bits, and the postamble.
 - `part`: the parts, their frame format and packages' pins.
 - `table`: reads the derived tables, compiled in as text.
-- `decode`: bits to blocks, connections and options; the account of
-  every bit.
-- `net`: connections to nets.
-- `report`: the JSON.
+- `decode`: bits to the table's records; the account of every bit.
+- `logic_block`, `io_block`, `equation`: records to blocks.
+- `design`: connections to nets, and the whole, which serializes to the
+  JSON.
 
 ## The tables
 
@@ -83,21 +106,48 @@ bitstream.
 
 ## Completeness
 
-Three measures, and `cargo test` checks the first two:
+- Every connection MakeBits accepts is in the tables or is another
+  name for one that is: `locate_pips.py` stops if MakeBits writes back a
+  connection it does not know.
+- Every design the solvers built is explained to the bit: the bits of
+  what it programs are the bits that differ.
+- Every bit of the frames is one of: owned by a record; a start or stop
+  bit; a readback bit; unused, by MakeBits's mask; or unknown.  Ten are
+  unknown in the XC3042, along the die's right side:
+  MakeBits's mask counts them as configuration, and no design changed
+  one.  A test holds the count.
+- Every record alone in the blank bitstream decodes to itself.
+- Every design in `tests/designs` decodes to what XACT routed.
 
-- every connection MakeBits accepts is in the tables, or is an alias;
-- every bit of the frames is one of: named by a table, constant (the
-  start and stop bits), a readback position (MakeBits's `-l` file), or
-  never used (no design here changes it).  Anything set outside the
-  first group is reported as unexplained, never dropped;
-- every test design decodes to what XACT's routed LCA says.
+What a bitstream cannot show, and so no decoder can:
+
+- mode FGM with the same inputs to both functions is mode F's bits;
+- a pin on its multiplexer's default input looks the same connected or
+  not, so it is on a net only if its block uses it;
+- an input used only by its latch looks like one not registered, unless
+  something takes Q.
 
 ## JSON
 
-The report has the keys `netlist.py` and `netstats.py` of the smartclock
-project read, so that it can take the place of what they read today, and
-adds `unexplained`, the bits set that no table explains, and `account`,
-the count of bits by kind.
+The report has the keys smartclock's `netlist.py`, `netstats.py` and
+`lcanet.py` read, with the meanings they need, and can take the place of
+the decode they read today.  It differs in what those do not read:
+
+- `nets` have `tied`, and `unloaded` too: pins connected to a net that
+  their blocks do not use, as MakeBits's tie option leaves them.  They
+  are not in `destinations` or a block's `pins`.
+- `unexplained` is every bit that is on for no reason a table gives, with
+  what is near it, and `account` the count of bits by kind.
+- `header` says how the bitstream was found.
+- `truncatedTraces` is always empty.
+- Names are XACT's: the package `PC84`, a clock line `row.A.local.10`, an
+  unbonded pad `U3`; `options` are this crate's.
+
+A length count may be MakeBits 5.2's, or the data sheet's (7-20): the
+bits made up to whole bytes, less two to four.
+
+`--part` is not needed: a bitstream is an XC3042A's when that explains
+bits the XC3042 does not.
 
 ## Risks
 
@@ -106,3 +156,6 @@ the count of bits by kind.
   the multiplexer is used and nothing else is selected.
 - MakeBits is held to be right.  Nothing here was tried on a chip.
 - The segments are inferred, and checked, as above.
+- XACT's APR does not take an XC3042A, so the routed XC3042A designs in
+  `tests/designs` use what the XC3042 has, but for one routed by hand.
+  Xilinx's application-note designs (`build_xapp.py`) use the rest.

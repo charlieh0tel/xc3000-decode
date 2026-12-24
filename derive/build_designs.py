@@ -8,8 +8,12 @@ Each design's blocks, their options and the nets between them are drawn
 at random, in the shapes real designs have: clocks from the clock
 buffers, 3-state buses with pull-ups, I/O blocks both ways.  How they
 are routed is APR's doing, so a decode that finds the same design again
-owes nothing to this project's own derivation.  Writes
-tests/designs/NAME.lca, the design as routed, and NAME.bit.
+owes nothing to this project's own derivation.  APR stops without a word
+on an XC3042A, so an XC3042A's design is routed as an XC3042's, whose
+connections it has, and MakeBits builds it for the XC3042A.  Writes
+tests/designs/NAME.lca, the design as routed, and NAME.bit; and
+tests/designs/tied/, a design as MakeBits's tie option leaves it,
+with everything it does not use tied down: the most connections of any.
 """
 
 import pathlib
@@ -24,18 +28,20 @@ from solve_blocks import depends_on_all, equation  # noqa: E402
 
 DESIGNS = xact.ROOT / "tests" / "designs"
 LETTERS = "ABCDEFGHIJKL"
-# name -> (part, package, seed, logic blocks, I/O blocks, buses).
+# name -> (part, package, seed, logic blocks, I/O blocks, buses, reach: how
+# far apart a net's pins may be).  A dense design is one APR can route
+# only if its nets are short.
 RANDOM = {
-    "small": ("XC3042", "PC84", 1, 12, 14, 0),
-    "logic": ("XC3042", "PC84", 2, 60, 40, 0),
-    "buses": ("XC3042", "PC84", 3, 36, 40, 6),
-    "dense": ("XC3042", "PC84", 4, 110, 60, 4),
-    "quad": ("XC3042", "PQ100", 5, 60, 70, 4),
-    "smalla": ("XC3042A", "PC84", 6, 12, 14, 2),
-    "logica": ("XC3042A", "PC84", 7, 60, 40, 4),
-    "densea": ("XC3042A", "PC84", 8, 110, 60, 6),
-    "quada": ("XC3042A", "PQ100", 9, 80, 70, 6),
+    "small": ("XC3042", "PC84", 1, 12, 14, 0, 4),
+    "logic": ("XC3042", "PC84", 2, 44, 26, 0, 2),
+    "buses": ("XC3042", "PC84", 3, 30, 30, 5, 3),
+    "dense": ("XC3042", "PC84", 4, 70, 24, 2, 1),
+    "quad": ("XC3042", "PQ100", 2, 36, 50, 3, 2),
+    "aparts": ("XC3042A", "PC84", 6, 40, 30, 4, 2),
+    "aquad": ("XC3042A", "PQ100", 3, 40, 36, 4, 2),
 }
+# One small enough that MakeBits can tie all it leaves.
+TIED = "ff"
 PACKAGE_PINS = {"PC84": 84, "PQ100": 100}
 # Pins that are not I/O blocks (data sheet, 7-67 and 7-69), and those of
 # the dedicated clock inputs and the crystal.
@@ -43,13 +49,12 @@ FIXED_PINS = {
     "PC84": {1, 12, 22, 31, 32, 43, 54, 55, 64, 74, 13, 57, 53},
     "PQ100": {16, 27, 28, 29, 41, 52, 54, 55, 53, 66, 77, 78, 79, 80, 91, 2, 3, 4, 30, 82, 76},
 }
-# How far apart a net's pins may be, and how many it may have.
-REACH = 4
-MOST_LOADS = 5
+MOST_LOADS = 4
 
 
 class Design:
-    def __init__(self, package, seed, logic, io, buses):
+    def __init__(self, package, seed, logic, io, buses, reach):
+        self.reach = reach
         self.random = random.Random(seed)
         self.package = package
         tiles = [row + column for row in LETTERS for column in LETTERS]
@@ -63,8 +68,8 @@ class Design:
 
     def near(self, tile, where):
         return tile is None or where is None or (
-            abs(LETTERS.index(tile[0]) - LETTERS.index(where[0])) <= REACH
-            and abs(LETTERS.index(tile[1]) - LETTERS.index(where[1])) <= REACH)
+            abs(LETTERS.index(tile[0]) - LETTERS.index(where[0])) <= self.reach
+            and abs(LETTERS.index(tile[1]) - LETTERS.index(where[1])) <= self.reach)
 
     def load(self, pin, tile, limit=MOST_LOADS):
         """Puts a load on a net whose source is near."""
@@ -191,6 +196,15 @@ class Design:
         return body + self.records
 
 
+def keep(routed, bitstream, target):
+    """Copies a design and its bitstream, without the date in XACT's
+    comments, so that a rebuild changes nothing in the design."""
+    lines = [line.rstrip() for line in routed.read_text(encoding="latin-1").splitlines()
+             if not line.startswith((";", "Netdelay"))]
+    target.with_suffix(".lca").write_text("\n".join(lines) + "\n")
+    shutil.copyfile(bitstream, target.with_suffix(".bit"))
+
+
 def main():
     DESIGNS.mkdir(parents=True, exist_ok=True)
     work = xact.WORK / "designs"
@@ -201,26 +215,39 @@ def main():
     for name in names:
         part, package, seed, *sizes = RANDOM[name]
         body = Design(package, seed, *sizes).build()
-        text = xact.lca(part, body, package=part.removeprefix("XC") + package, max_line=xact.LINE_LIMIT)
+        text = xact.lca("XC3042", body, package="3042" + package, max_line=xact.LINE_LIMIT)
         dos = name.upper()
         (work / f"{dos}.LCA").write_text(text)
-        commands += [f"apr -l -p -w -o {dos}A.OUT {dos}.LCA {dos}R.LCA", f"makebits {dos}R.LCA > {dos}.MB"]
+        commands.append(f"apr -l -p -w -o {dos}A.OUT {dos}.LCA {dos}R.LCA")
     xact.session(work, commands)
+    for name in names:
+        part, package, *_ = RANDOM[name]
+        routed = work / f"{name.upper()}R.LCA"
+        if routed.is_file():
+            text = routed.read_bytes().decode("latin-1")
+            text = text.replace(f"Design 3042{package}", f"Design {part.removeprefix('XC')}{package}")
+            text = text.replace(f"Speed {xact.SPEED['XC3042']}", f"Speed {xact.SPEED[part]}")
+            routed.write_bytes(text.encode("latin-1"))
+    xact.session(work, [f"makebits {name.upper()}R.LCA > {name.upper()}.MB" for name in names])
     for name in names:
         dos = name.upper()
         report = work / f"{dos}A.OUT"
         output = report.read_text(encoding="latin-1") if report.is_file() else "no report"
-        unrouted = re.search(r"There are (\d+) unrouted load pins", output)
+        # APR says how many after each pass.
+        unrouted = re.findall(r"There are (\d+) unrouted load pins", output)
         built = work / f"{dos}R.BIT"
-        if not built.is_file() or not unrouted or unrouted[1] != "0":
-            print(f"{name}: not built: {unrouted[0] if unrouted else output[-400:]}")
+        if not built.is_file() or unrouted[-1:] != ["0"]:
+            print(f"{name}: not built: {unrouted[-1:] or output[-400:]} pins unrouted")
             continue
-        # Without the date in APR's comments, a rebuild changes nothing.
-        routed = (work / f"{dos}R.LCA").read_text(encoding="latin-1")
-        lines = [line.rstrip() for line in routed.splitlines() if not line.startswith((";", "Netdelay"))]
-        (DESIGNS / f"{name}.lca").write_text("\n".join(lines) + "\n")
-        shutil.copyfile(built, DESIGNS / f"{name}.bit")
+        keep(work / f"{dos}R.LCA", built, DESIGNS / name)
         print(f"{name}: built")
+    text = (DESIGNS / f"{TIED}.lca").read_text().replace("\n", "\r\n")
+    (work / "TIED.LCA").write_bytes(text.encode("latin-1"))
+    # -n writes the tied design as _NAME.LCA.
+    xact.session(work, ["makebits -t -n TIED.LCA > TIED.MB"])
+    (DESIGNS / "tied").mkdir(exist_ok=True)
+    keep(work / "_TIED.LCA", work / "TIED.BIT", DESIGNS / "tied" / TIED)
+    print(f"{TIED}: tied")
 
 
 if __name__ == "__main__":

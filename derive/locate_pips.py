@@ -198,7 +198,8 @@ def main():
     reach = [[pip, places[pip], join, any(key(word) == key(pip) for word in kept)]
              for (pip, join), (_, kept) in kept_with.items() if pip in places]
     unplaced = [pip for pip in crossings if pip not in places] + lost
-    print(f"{part} crossings: {len(crossings) - len(unplaced) + len(lost)} placed; {len(unplaced)} names of no connection of their own")
+    print(f"{part} crossings: {len(crossings) - len(unplaced) + len(lost)} placed; "
+          f"{len(unplaced)} names of no connection of their own", flush=True)
 
     aliases.update(resolve(part, unplaced, joins, names))
     # A connection the pairs above dropped, for a join that MakeBits has
